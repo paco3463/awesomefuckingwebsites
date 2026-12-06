@@ -8,6 +8,10 @@
   const note = document.getElementById("form-note");
   const say = (t) => { note.textContent = t; };
 
+  // a link like contact/?need=SEO ticks that box (the SEO page's buttons do)
+  const want = new URLSearchParams(location.search).get("need");
+  if (want) form.querySelectorAll('input[name="need"]').forEach((el) => { if (el.value.toLowerCase() === want.toLowerCase()) el.checked = true; });
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const bad = [...form.querySelectorAll("[required]")].find((el) => !el.value.trim() || (el.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim())));

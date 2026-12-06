@@ -34,7 +34,13 @@
 ]}
 </script>
 <script src="assets/js/site.js" defer></script>
-<script src="assets/js/home.js" defer></script>
+<script type="application/json" id="film">
+{"src":"assets/film/{f}/{ch}-{r}.mp4","logo":[6.2,6.5],"ch":{
+ "a":{"t0":0,"frames":293,"intro":4.8,"segs":[[4.8,5.4,40],[5.4,6.2,45],[6.2,6.95,45],[6.95,9.1,50],[9.1,9.7333,45]],"veil":[["out",9.4,9.72]]},
+ "b":{"t0":13.4667,"frames":195,"segs":[[13.4667,14.75,45],[14.75,15.85,80],[15.85,16.75,45],[16.75,17.25,110],[17.25,18.4,45],[18.4,19.05,90],[19.05,19.9333,50]],"veil":[["in",13.4667,13.75],["out",19.6,19.92]]},
+ "c":{"t0":21.4667,"frames":77,"segs":[[21.4667,22.8,50],[22.8,24.0,40]],"veil":[["in",21.4667,21.75]]}}}
+</script>
+<script src="assets/js/film.js" defer></script>
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -45,6 +51,7 @@
     <ul class="menu mono">
       <li><a href="work/">Work</a></li>
       <li><a href="studio/">Studio</a></li>
+      <li><a href="seo/">SEO</a></li>
       <li><a href="contact/">Contact</a></li>
     </ul>
   </nav>
@@ -193,7 +200,11 @@
   <section class="work" id="work" aria-labelledby="work-h">
     <div class="work-bg" aria-hidden="true">
       <img data-k="tss" src="assets/img/shots/tss-bg.webp" alt="" width="640" height="400" loading="lazy" decoding="async">
+      <img data-k="n9450" src="assets/img/shots/n9450-bg.webp" alt="" width="640" height="400" loading="lazy" decoding="async">
+      <img data-k="onekane" src="assets/img/shots/onekane-bg.webp" alt="" width="640" height="400" loading="lazy" decoding="async">
+      <img data-k="cdm" src="assets/img/shots/cdm-bg.webp" alt="" width="640" height="400" loading="lazy" decoding="async">
       <img data-k="louie" src="assets/img/shots/louie-bg.webp" alt="" width="640" height="400" loading="lazy" decoding="async">
+      <img data-k="doubleknot" src="assets/img/shots/doubleknot-bg.webp" alt="" width="640" height="400" loading="lazy" decoding="async">
       <img data-k="thorn" src="assets/img/shots/thorn-bg.webp" alt="" width="640" height="400" loading="lazy" decoding="async">
       <img data-k="lasrosas" src="assets/img/shots/lasrosas-bg.webp" alt="" width="640" height="400" loading="lazy" decoding="async">
     </div>
@@ -201,11 +212,15 @@
       <h2 class="k mono" id="work-h">Selected work</h2>
       <ol class="rows">
         <li><a href="work/#the-scent-standard" data-k="tss"><span class="n mono">01</span><span class="nm xw">The Scent Standard</span><span class="ball"></span><span class="t mono">Store redesign</span></a></li>
-        <li><a href="work/#louie-dager" data-k="louie"><span class="n mono">02</span><span class="nm xw">Louie Dager</span><span class="ball"></span><span class="t mono">Theme · 3D logo</span></a></li>
-        <li><a href="work/#thorn" data-k="thorn"><span class="n mono">03</span><span class="nm xw">Thorn</span><span class="ball"></span><span class="t c mono"><span class="tg">Concept</span></span></a></li>
-        <li><a href="work/#las-rosas" data-k="lasrosas"><span class="n mono">04</span><span class="nm xw">Las Rosas</span><span class="ball"></span><span class="t c mono"><span class="tg">Concept</span></span></a></li>
+        <li><a href="work/#9450-bay-drive" data-k="n9450"><span class="n mono">02</span><span class="nm xw">9450 Bay Drive</span><span class="ball"></span><span class="t mono">Landing page · E-brochure</span></a></li>
+        <li><a href="work/#one-kane" data-k="onekane"><span class="n mono">03</span><span class="nm xw">One Kane</span><span class="ball"></span><span class="t mono">Launch page</span></a></li>
+        <li><a href="work/#cote-de-mar" data-k="cdm"><span class="n mono">04</span><span class="nm xw">Côte de Mar</span><span class="ball"></span><span class="t mono">Search · Speed · Leads</span></a></li>
+        <li><a href="work/#louie-dager" data-k="louie"><span class="n mono">05</span><span class="nm xw">Louie Dager</span><span class="ball"></span><span class="t mono">Theme · 3D logo</span></a></li>
+        <li><a href="work/#double-knot" data-k="doubleknot"><span class="n mono">06</span><span class="nm xw">Double Knot</span><span class="ball"></span><span class="t mono">Store · Monogram builder</span></a></li>
+        <li><a href="work/#thorn" data-k="thorn"><span class="n mono">07</span><span class="nm xw">Thorn</span><span class="ball"></span><span class="t c mono"><span class="tg">Concept</span></span></a></li>
+        <li><a href="work/#las-rosas" data-k="lasrosas"><span class="n mono">08</span><span class="nm xw">Las Rosas</span><span class="ball"></span><span class="t c mono"><span class="tg">Concept</span></span></a></li>
       </ol>
-      <a class="more mono" href="work/">All work →</a>
+      <a class="more mono" href="work/">See all 22 projects →</a>
     </div>
   </section>
 
@@ -236,6 +251,7 @@
     <nav aria-label="Footer"><ul class="ft-nav mono">
       <li><a href="work/">Work</a></li>
       <li><a href="studio/">Studio</a></li>
+      <li><a href="seo/">SEO</a></li>
       <li><a href="contact/">Contact</a></li>
     </ul></nav>
   </div>

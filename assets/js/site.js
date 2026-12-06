@@ -1,17 +1,16 @@
 /* site.js: small things every page shares. */
 (() => {
   "use strict";
-  const home = document.body.classList.contains("home");
-
-  // the header gets a dark glass once the page has scrolled; on home only while a section
-  // that scrolls (concepts, the work list, the footer) is under it, so the film stays clear
+  // the header gets a dark glass once the page has scrolled. On a page with a film (home, SEO) only while something
+  // that scrolls (a section between the films, the footer) is under it, or a film is leaving the screen, so the
+  // film stays clear
   const hd = document.querySelector(".hd");
   if (hd) {
-    const under = home ? [...document.querySelectorAll(".concepts, .work, .ft")] : [];
-    const films = home ? [...document.querySelectorAll(".chapter")] : [];
-    const set = () => hd.classList.toggle("solid", home
+    const films = [...document.querySelectorAll(".chapter")];
+    const under = films.length ? [...document.querySelectorAll("main > :not(.chapter):not(.sr), .ft")] : [];
+    const set = () => hd.classList.toggle("solid", films.length
       ? under.some((el) => { const r = el.getBoundingClientRect(); return r.top < hd.offsetHeight && r.bottom > 0; })
-        || films.some((el) => { const r = el.getBoundingClientRect(); return r.bottom < innerHeight - 2 && r.bottom > 0; }) // a film leaving the screen
+        || films.some((el) => { const r = el.getBoundingClientRect(); return r.bottom < innerHeight - 2 && r.bottom > 0; })
       : scrollY > 8);
     addEventListener("scroll", set, { passive: true }); addEventListener("resize", set); set();
   }

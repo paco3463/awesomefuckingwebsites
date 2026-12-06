@@ -1,7 +1,13 @@
-/* home.js: the home page film, driven by the scroll.
-   The film is three chapters of Blender frames (assets/film/<d|m>/<a|b|c>-<720|1080>.mp4, a keyframe every 12 frames,
-   so seeking is quick both ways). Each chapter's stage sticks while its section scrolls; the scroll position becomes a
-   film time, the video seeks to it, and the type fades in and out at the film times in each moment's data-t.
+/* film.js: a page film driven by the scroll (the home page and the SEO page).
+   A film is chapters of Blender frames (<d|m>/<chapter>-<720|1080>.mp4, a keyframe every 12 frames, so seeking is
+   quick both ways). Each chapter's stage sticks while its section scrolls; the scroll position becomes a film time,
+   the video seeks to it, and the type fades in and out at the film times in each moment's data-t.
+   The page says where its films are and how they are timed in <script type="application/json" id="film">:
+     src:  the video path, with {f} (d or m), {ch} (the chapter) and {r} (720 or 1080)
+     logo: [from, to] film seconds over which the header logo fades in, or null (the logo is always there)
+     ch:   per chapter (its data-ch): t0 and frames (where it sits in the film), intro (seconds that play by
+           themselves when the page opens, first chapter only), segs [from, to, scroll weight in % of the screen
+           height per second of film], veil [["in"|"out", from, to], ...] (the black between chapters)
    No html.scrub (motion turned off, or no JavaScript): the page shows one still per moment instead. */
 (() => {
   "use strict";
@@ -14,18 +20,14 @@
   const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
   const eOut3 = (u) => 1 - Math.pow(1 - u, 3);
 
-  // film times in seconds. segs: [from, to, scroll weight in % of the screen height per second of film]
-  const CH = {
-    a: { t0: 0, frames: 293, intro: 4.8,
-         segs: [[4.8, 5.4, 40], [5.4, 6.2, 45], [6.2, 6.95, 45], [6.95, 9.1, 50], [9.1, 9.7333, 45]],
-         veil: (t) => seg(t, 9.4, 9.72) },
-    b: { t0: 404 / FPS, frames: 195,
-         segs: [[13.4667, 14.75, 45], [14.75, 15.85, 80], [15.85, 16.75, 45], [16.75, 17.25, 110], [17.25, 18.4, 45], [18.4, 19.05, 90], [19.05, 19.9333, 50]],
-         veil: (t) => Math.max(1 - seg(t, 13.4667, 13.75), seg(t, 19.6, 19.92)) },
-    c: { t0: 644 / FPS, frames: 77,
-         segs: [[21.4667, 22.8, 50], [22.8, 24.0, 40]],
-         veil: (t) => 1 - seg(t, 21.4667, 21.75) },
-  };
+  const cfgEl = document.getElementById("film");
+  if (!cfgEl) return;
+  const CFG = JSON.parse(cfgEl.textContent);
+  const CH = CFG.ch;
+  for (const k in CH) {
+    const v = CH[k].veil || [];
+    CH[k].veil = (t) => v.reduce((m, [kind, a, b]) => Math.max(m, kind === "in" ? 1 - seg(t, a, b) : seg(t, a, b)), 0);
+  }
 
   const probe = document.createElement("div");
   probe.style.cssText = "position:absolute;left:0;top:0;width:1px;height:100vh;height:100lvh;visibility:hidden;pointer-events:none";
@@ -42,7 +44,8 @@
     });
     chapters.push(c);
   });
-  const A = CH.a;
+  const A = chapters[0];
+  if (!A) return;
   let intro = "pending";            // pending → playing (or stepping) → done
   let introT = 0, vh = 0, lastW = 0, lastH = 0;
 
@@ -80,7 +83,7 @@
   function src(c) {
     const f = fmt(), saveData = navigator.connection && navigator.connection.saveData;
     const big = f === "d" && innerWidth * Math.min(devicePixelRatio || 1, 2) >= 1700 && !saveData;
-    return `assets/film/${f}/${c.key}-${big ? "1080" : "720"}.mp4`;
+    return CFG.src.replace("{f}", f).replace("{ch}", c.key).replace("{r}", big ? "1080" : "720");
   }
   function attach(c) {
     if (c.video && c.fmt === fmt()) return;
@@ -94,7 +97,7 @@
     v.addEventListener("loadeddata", () => {
       c.ready = true;
       if (c.poster) c.poster.classList.add("gone");
-      if (c === A && intro === "pending") startIntro();
+      if (c === A && intro === "pending") { if (A.intro) startIntro(); else intro = "done"; }
       kick();
     }, { once: true });
     if (c.poster) c.box.insertBefore(v, c.poster); else c.box.appendChild(v);
@@ -172,8 +175,9 @@
       if (c.video && c.video.seeking) busy = true;
     }
 
-    // the logo appears once the circle has left; the rail shows how far down the page you are
-    const logo = y > A.top + A.D ? 1 : seg(A.cur === null ? 0 : A.cur, 6.2, 6.5);
+    // the logo fades in at the film times the page gives (on the home, once the ring has left); the rail shows how
+    // far down the page you are
+    const logo = !CFG.logo || y > A.top + A.D ? 1 : seg(A.cur === null ? 0 : A.cur, CFG.logo[0], CFG.logo[1]);
     root.style.setProperty("--logo", logo.toFixed(3));
     const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     root.style.setProperty("--p", (y / max).toFixed(4));

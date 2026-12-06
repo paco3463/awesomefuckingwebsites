@@ -85,7 +85,7 @@ p{text-wrap:pretty}
 
 /* ------------------------------------------------------------------ home: the film chapters
    Static by default (no JS, or motion turned off): every moment is its own screen with its still.
-   html.scrub (home.js): each chapter's stage sticks and the scroll scrubs its film. */
+   html.scrub (film.js): each chapter's stage sticks and the scroll scrubs its film. */
 .chapter{position:relative;background:#000}
 .stage{position:relative}
 .film,.veil,.rail{display:none}
@@ -143,6 +143,29 @@ p{text-wrap:pretty}
   .lbl{left:calc(var(--bx) + 62 * var(--u));top:calc(var(--by) + var(--my) * var(--bh) / 100);transform:translateY(-50%);text-align:left;white-space:normal;max-width:calc(34 * var(--u))}
   .lbl b{font-size:max(16px,calc(4.4 * var(--u)))}
   .lbl span{font-size:max(10px,calc(2.2 * var(--u)));line-height:1.5;margin-top:6px}
+}
+
+/* the SEO page film: the gods sit on one third of their close-up and the words take the other; the opening and the
+   ending sit over the dark gap above the row */
+.seo-top{left:50%;top:max(calc(var(--hd) + 12px),calc(var(--by) + 5 * var(--u)));transform:translateX(-50%);width:calc(62 * var(--u));text-align:center}
+.seo-top .h{font-size:calc(4.4 * var(--u))}
+.seo-top .b{margin-top:max(12px,calc(1.2 * var(--u)))}
+.seo-top .btn{margin-top:max(20px,calc(2.2 * var(--u)));font-size:max(16px,calc(1.35 * var(--u)))}
+.god-r,.god-l{top:50%;transform:translateY(-50%);width:calc(35 * var(--u))}
+.god-r{left:calc(var(--bx) + 57 * var(--u))}
+.god-l{left:max(var(--gut),calc(var(--bx) + 6 * var(--u)))}
+.god-r .h,.god-l .h{font-size:calc(3.7 * var(--u))}
+.god-r .b,.god-l .b{max-width:calc(31 * var(--u))}
+.god-l .b{max-width:calc(27 * var(--u))}   /* stops short of the wall behind Athena and Poseidon, even when the left margin pushes it in */
+.seo .copy{text-shadow:0 1px 18px rgba(0,0,0,.75)}
+@media (max-aspect-ratio:4/5){
+  .seo-top,.god-r,.god-l{left:calc(var(--bx) + 7 * var(--u));right:calc(var(--bx) + 7 * var(--u));
+    top:max(calc(var(--hd) + 12px),calc(var(--by) + 22 * var(--u)));width:auto;transform:none;text-align:left}
+  .seo-top .h{font-size:calc(10.5 * var(--u))}
+  .god-r .h,.god-l .h{font-size:calc(8 * var(--u))}
+  .seo-top .b{margin-top:max(12px,calc(3 * var(--u)))}
+  .god-r .b,.god-l .b{max-width:none}
+  .seo-top .btn{margin-top:max(20px,calc(5 * var(--u)));font-size:max(16px,calc(4 * var(--u)))}
 }
 
 /* scrub mode */
@@ -250,6 +273,28 @@ html.scrub body.home .hd .logo{opacity:var(--logo,0)}
 .ext{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:var(--s3);font-size:13px;color:#fff;border-bottom:1px solid rgba(255,255,255,.35)}
 .ext:hover{border-color:#fff}
 @media (max-width:900px){.proj{grid-template-columns:1fr;gap:var(--s5)}}
+.exts{display:flex;flex-wrap:wrap;column-gap:var(--s4);row-gap:0}
+.proj-text .exts{margin-top:var(--s2)}
+.exts .ext{margin-top:0}
+.proj-text .note{margin-top:var(--s1);font-size:13px;color:var(--ink-3)}
+/* work page: the grid of more live sites */
+.ms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s6) var(--s4)}
+.ms-i{position:relative;display:flex;flex-direction:column}
+.ms-shot{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:#111;margin-bottom:var(--s3)}
+.ms-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.ms-i:hover .ms-shot img{transform:scale(1.035)}
+.ms-i:has(a:focus-visible) .ms-shot{outline:2px solid var(--yellow);outline-offset:3px}
+.ms-i .k{margin-bottom:var(--s1)}
+.ms-i h3{font-size:clamp(22px,1.7vw,30px)}
+.ms-i h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+.ms-i h3 a:focus-visible{outline:none}
+.ms-i .d{margin-top:12px;color:var(--ink-2);font-size:max(16px,.95em)}
+.ms-f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px var(--s2);padding-top:var(--s2)}
+.ms-f .tg{font-size:11px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink-2);white-space:nowrap}
+.ms-f .dom{font-size:11px;color:var(--ink-3);letter-spacing:.06em;text-transform:none;white-space:nowrap}
+.ms-i:hover .ms-f .dom{color:#fff}
+@media (max-width:1100px){.ms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.ms{grid-template-columns:1fr;gap:var(--s5)}}
 @media (max-width:760px){
   .proj .devices{display:grid;grid-template-columns:1fr minmax(0,.62fr);gap:var(--s2);align-items:end}
   .proj .devices .browser{display:block;position:relative;width:100%;border-radius:10px}
@@ -310,6 +355,28 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 /* 404 */
 .lost{min-height:calc(100vh - var(--hd));min-height:calc(100svh - var(--hd));display:grid;align-content:center;gap:var(--s3);padding:var(--s7) var(--gut)}
 .lost h1{font-size:clamp(48px,9vw,160px)}
+
+/* SEO page: them vs. us, and the answers */
+.vs{position:relative;z-index:2;background:#030304;padding:calc(var(--hd) + var(--s7)) var(--gut) var(--s7);min-height:100vh;min-height:100svh;display:flex;align-items:center}
+.vs-in{max-width:var(--max);width:100%;margin:0 auto}
+.vs .k{margin-bottom:var(--s2)}
+.vs .h{font-size:clamp(44px,7vw,128px);margin-bottom:var(--s5)}
+.vs-t{width:100%;border-collapse:collapse;table-layout:fixed}
+.vs-t th{text-align:left;font-size:12px;font-weight:400;color:var(--ink-3);padding:0 var(--s3) var(--s2) 0}
+.vs-t th:last-child{color:#fff}
+.vs-t td{padding:clamp(14px,1.3vw,24px) var(--s3) clamp(14px,1.3vw,24px) 0;border-top:1px solid var(--line);vertical-align:top;
+  font-size:clamp(20px,2.1vw,38px);font-weight:800;font-stretch:112%;line-height:1.15;text-wrap:balance}
+.vs-t tr:last-child td{border-bottom:1px solid var(--line)}
+.vs-t td:first-child{color:rgba(255,255,255,.34);text-decoration:line-through;text-decoration-color:#ff2a12;text-decoration-thickness:.08em}
+.vs-t td:last-child{color:#fff}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5) var(--s6)}
+.faq .item p{max-width:36em}
+@media (max-width:760px){.faq{grid-template-columns:1fr;gap:var(--s4)}}
+@media (max-width:640px){
+  .vs{padding:calc(var(--hd) + var(--s5)) var(--gut) var(--s5)}
+  .vs .h{margin-bottom:var(--s4)}
+  .vs-t td{font-size:18px;padding-right:var(--s2)}
+}
 
 /* calm mode: anyone who asks their device for less motion */
 /* phones: inner pages keep one rhythm, 48px between sections and 32px inside them */

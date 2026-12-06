@@ -4,6 +4,7 @@
 
 ## Pages
 - [Home](https://awesomefuckingwebsites.com/): the studio in one scroll, from the opening to "Your move."
-- [Work](https://awesomefuckingwebsites.com/work/): The Scent Standard, Louie Dager, and two bar concepts still under construction, Thorn and Las Rosas.
+- [Work](https://awesomefuckingwebsites.com/work/): twenty live sites and two concepts. Featured: The Scent Standard, 9450 Bay Drive (with its e-brochure), One Kane, Côte de Mar (search, speed and lead form; design by Loopt Media), Louie Dager, Double Knot, and two bar concepts still under construction, Thorn and Las Rosas. Fourteen more live sites in a grid, each with what we did.
 - [Studio](https://awesomefuckingwebsites.com/studio/): what we make, the range, how we work and our house rules.
+- [SEO](https://awesomefuckingwebsites.com/seo/): SEO for one payment, no monthly retainer. What one payment covers (audit, fixes on the site, speed, schema, service and local pages, Search Console and Analytics in the client's name, AI search, a plain-English handover) and straight answers, including why nobody honest can promise #1 on Google.
 - [Contact](https://awesomefuckingwebsites.com/contact/): start a project.

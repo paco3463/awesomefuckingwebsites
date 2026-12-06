@@ -8,9 +8,10 @@ The home page is one long scroll through a scene made in Blender: a ball in a ri
 
 | Address | What's on it |
 |---|---|
-| `/` | Home: the scroll film, the two bar concepts, the work list and "Your move." |
-| `/work/` | The Scent Standard, Louie Dager, and the Thorn and Las Rosas concepts |
+| `/` | Home: the scroll film, the two bar concepts, the work list (eight projects) and "Your move." |
+| `/work/` | Eight featured projects (The Scent Standard, 9450 Bay Drive with its e-brochure, One Kane, Côte de Mar, Louie Dager, Double Knot, and the Thorn and Las Rosas concepts), then fourteen more live sites in a grid, each with what we did |
 | `/studio/` | What we make, the range, how we work, house rules |
+| `/seo/` | SEO for one payment: a second scroll film (four marble gods turn to face you), them vs. us, what it covers, answers |
 | `/contact/` | The project form and the email address |
 | `/404.html` | "Wrong door." for any missing address |
 
@@ -28,14 +29,15 @@ No build step and no dependencies. Plain HTML, CSS and JavaScript.
 
 ```
 index.html            home
-work/ studio/ contact/   one folder per page
+work/ studio/ seo/ contact/   one folder per page
 404.html              uses root paths (/assets/...), so it works at any missing address
 assets/css/site.css   every style, one file
-assets/js/home.js     the scroll film (home only)
+assets/js/film.js     the scroll film (home and SEO; timings in each page)
 assets/js/site.js     header, menu, work list, footer year
 assets/js/contact.js  the contact form
-assets/film/d|m/      the film in three chapters: d is 16:9 (desktop), m is 9:16 (phones)
-assets/stills/        one still per moment, shown first and used when motion is off
+assets/film/d|m/      the home film in three chapters: d is 16:9 (desktop), m is 9:16 (phones)
+assets/film/seo/d|m/  the SEO page film in two chapters
+assets/stills/        one still per moment, shown first and used when motion is off (seo/ for the SEO page)
 assets/img/           screenshots of the work, share image, icons
 assets/fonts/         Archivo and Space Mono, self-hosted (OFL)
 ```
@@ -54,4 +56,4 @@ assets/fonts/         Archivo and Space Mono, self-hosted (OFL)
 
 ## Licence
 
-The code, design, 3D scenes, renders and copy are © 2026 awesomefuckingwebsites, all rights reserved. See [LICENSE](LICENSE). Archivo and Space Mono are under the SIL Open Font License 1.1 (`assets/fonts/OFL-*.txt`). The screenshots of client sites show work we did and belong to their owners.
+The code, design, 3D scenes, renders and copy are © 2026 awesomefuckingwebsites, all rights reserved. See [LICENSE](LICENSE). Archivo and Space Mono are under the SIL Open Font License 1.1 (`assets/fonts/OFL-*.txt`). The screenshots of client sites show work we did and belong to their owners. The SEO page's statues are renders of free scans from threedscans.com.
