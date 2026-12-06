@@ -12,7 +12,7 @@ The home page is one long scroll through a scene made in Blender: a ball in a ri
 |---|---|
 | `/` | Home: the scroll film, the studio pitch (what we are, the proof, who it's for: businesses, stores, real estate, agencies), the work list (eight projects) and "Your move." |
 | `/work/` | Eight featured projects (The Scent Standard, 9450 Bay Drive with its e-brochure, One Kane, Côte de Mar, Louie Dager, Double Knot, and the Thorn and Las Rosas concepts), then fourteen more live sites in a grid, each with what we did |
-| `/studio/` | An intro film (the pyramid and the cube going around it twice, from `blender/studio.py`) that shrinks into the picture at the top; a background gradient that moves as you scroll; what we make, the range, how we work, house rules |
+| `/studio/` | An intro film (the pyramid, the cube going around it twice and computers and phones popping out around it, from `blender/studio.py`) that shrinks into the picture at the top, skipped with the down arrow; abstract shapes that drift as you scroll over a moving gradient; what we make, The Scent Standard's hero film on a front-facing computer, the range, how we work, house rules |
 | `/seo/` | SEO for one payment: a second scroll film (four marble gods turn to face you), them vs. us, what it covers, answers |
 | `/analytics/` | Tracking and reports: a scroll film (a 3D bar graph with a ball rolling through the bars), what we track, three sample reports (made-up businesses and numbers, labelled), who it's for (businesses and agencies), answers |
 | `/marketing/` | More than websites: a hero where the Sexy Fish × Dom Pérignon film plays under a circle, a square and a triangle cut out of black (they grow into the full film as you scroll), what we do, the funnel (a ball rolling down four steps), the campaigns (Sexy Fish, Invicta), the emails, a design mosaic, working with teams and agencies, audits, answers |
@@ -38,7 +38,7 @@ work/ studio/ seo/ analytics/ marketing/ contact/   one folder per page
 assets/css/site.css   every style, one file
 assets/js/film.js     the scroll film (home, SEO and Analytics; timings in each page); on phones the home film scrubs from single frames on a canvas (the hold's frames are drawn while the intro plays, so it hands over with no gap)
 assets/js/ring.js     the home ring of letters, drawn live over the film from just before the hold on, over the film's own letters at first (slow spin, faster and blurred as you scroll)
-assets/js/studio.js   the Studio page's intro film and its moving gradient
+assets/js/studio.js   the Studio page's intro film, its moving gradient, the drifting shapes and the turning computer
 assets/js/stars.js    little stars in the black around the sections marked data-stars (home: the studio pitch and the work list; SEO: "Them vs. us"; Analytics: "Everything that ends in money.")
 assets/js/site.js     header, menu (on phones a Menu button that opens it full screen), work list, concept clips (loaded ahead, "Loading video" until they play), footer year
 assets/js/marketing.js the Marketing page: the geometric hero over the film, the funnel's ball, the film in the phone, the emails reading down
@@ -51,7 +51,7 @@ assets/film/ring/     the ring's letter sprites (d|m.webp) and where they go (d|
 assets/film/studio/   the Studio intro, d|m, 720 and 1080
 assets/film/marketing/  the Sexy Fish × Dom Pérignon film (15 s cut): sf-m 9:16 720p, sf-d the middle band 16:9 1600x900, first-frame posters (../site-tools/make_marketing.py)
 assets/stills/        one still per moment, shown first and used when motion is off (seo/ and analytics/ for those pages)
-assets/clips/         the two bar concepts as short loops (opening animation, then the page scrolling), computer and phone (phone at crf 32); on /work/
+assets/clips/         the two bar concepts as short loops (opening animation, then the page scrolling), computer and phone (phone at crf 32); on /work/. tss-d/tss-s.mp4 + tss-poster.webp: The Scent Standard's hero film, on the Studio page's computer
 assets/img/           screenshots of the work, clip posters, share image, icons; reports/ the sample reports (from ../site-tools/sample_reports.py); design/ the Marketing page's design pieces and emails (from ../site-tools/make_marketing.py)
 assets/fonts/         Archivo and Space Mono, self-hosted (OFL)
 ```

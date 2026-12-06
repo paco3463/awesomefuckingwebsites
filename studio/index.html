@@ -30,11 +30,11 @@
 <script src="../assets/js/site.js" defer></script>
 <script src="../assets/js/studio.js" defer></script>
 </head>
-<body>
-<!-- the intro: the pyramid and the cube (blender/studio.py), then the film shrinks into the picture below (studio.js) -->
+<body class="studio">
+<!-- the intro: the pyramid, the cube and the devices (blender/studio.py), then the film shrinks into the picture below (studio.js) -->
 <div class="intro" id="intro">
   <div class="intro-box" aria-hidden="true"><video muted playsinline preload="auto" disablepictureinpicture></video></div>
-  <button class="intro-skip mono" type="button">Skip intro</button>
+  <button class="intro-skip" type="button" aria-label="Skip intro"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
 <div class="flow" aria-hidden="true"><i class="f1"></i><i class="f2"></i><i class="f3"></i></div>
 <a class="skip" href="#main">Skip to content</a>
@@ -53,86 +53,156 @@
   </nav>
 </header>
 
-<main id="main" class="page">
-  <div class="wrap">
-    <header class="ph ph-split">
-      <div>
-        <p class="k mono">Studio</p>
-        <h1 class="xw">We build websites that move.</h1>
-        <p class="lede">A small studio for custom websites with real 3D and motion. Every scene starts in Blender, every page is coded by hand, and everything is built to open fast on a phone.</p>
-      </div>
-      <figure class="art studio-art">
-        <picture>
-          <source type="image/avif" srcset="../assets/stills/studio/m/end.avif" media="(max-aspect-ratio: 4/5)">
-          <source type="image/jpeg" srcset="../assets/stills/studio/m/end.jpg" media="(max-aspect-ratio: 4/5)">
-          <source type="image/avif" srcset="../assets/stills/studio/d/end.avif">
-          <img src="../assets/stills/studio/d/end.jpg" alt="Our set in Blender: a white pyramid with a coral cube floating beside it, between an orange and a blue light wall." width="1600" height="900" fetchpriority="high">
-        </picture>
-      </figure>
-    </header>
+<!-- the abstract shapes float in every section and drift at their own speed as the page scrolls (studio.js sets each
+     section's --d, its distance from the middle of the screen); still with reduced motion -->
+<main id="main" class="page st">
+  <section class="st-sec st-top" data-ab>
+    <div class="ab" aria-hidden="true">
+      <i class="sh ring" style="--x:-4%;--y:12%;--s:clamp(160px,22vw,340px);--v:-.18;--r:6"></i>
+      <i class="sh nm dots" style="--x:40%;--y:4%;--s:clamp(90px,10vw,150px);--v:.12;--r:0"></i>
+      <i class="sh nm tri" style="--x:46%;--y:78%;--s:clamp(56px,6vw,96px);--v:-.3;--r:-18"></i>
+      <i class="sh disc" style="--x:93%;--y:8%;--s:clamp(40px,4vw,64px);--v:.22;--r:0"></i>
+    </div>
+    <div class="wrap">
+      <header class="st-head">
+        <div class="st-head-t">
+          <p class="k mono">Studio</p>
+          <h1 class="xw">We build websites that <span class="gt">move.</span></h1>
+          <p class="lede">A small studio for custom websites with real 3D and motion. Every scene starts in Blender, every page is coded by hand, and everything is built to open fast on a phone.</p>
+        </div>
+        <figure class="art studio-art">
+          <picture>
+            <source type="image/avif" srcset="../assets/stills/studio/m/end.avif" media="(max-aspect-ratio: 4/5)">
+            <source type="image/jpeg" srcset="../assets/stills/studio/m/end.jpg" media="(max-aspect-ratio: 4/5)">
+            <source type="image/avif" srcset="../assets/stills/studio/d/end.avif">
+            <img src="../assets/stills/studio/d/end.jpg" alt="Our set in Blender: a white pyramid with a coral cube beside it and clay computers and phones floating around it, between an orange and a blue light wall." width="1600" height="900" fetchpriority="high">
+          </picture>
+        </figure>
+      </header>
+    </div>
+  </section>
 
-    <section class="sec" aria-labelledby="make-h">
-      <div class="sec-h">
+  <section class="st-sec" data-ab aria-labelledby="make-h">
+    <div class="ab" aria-hidden="true">
+      <i class="sh sq" style="--x:88%;--y:-6%;--s:clamp(80px,9vw,140px);--v:-.22;--r:22"></i>
+      <i class="sh bar" style="--x:78%;--y:99%;--s:clamp(140px,16vw,240px);--v:.06;--r:0"></i>
+    </div>
+    <div class="wrap">
+      <div class="st-h">
         <h2 class="xw" id="make-h">What we make</h2>
         <p class="lede">One studio from the first sketch to the site going live, and after.</p>
       </div>
-      <ol class="grid4">
-        <li class="item"><p class="n mono">01</p><h3>Websites</h3><p>Custom sites, hand-coded or on WordPress, from a single launch page to a full store.</p></li>
-        <li class="item"><p class="n mono">02</p><h3>3D and motion</h3><p>Scenes made in Blender that play as you scroll, light enough for a phone.</p></li>
-        <li class="item"><p class="n mono">03</p><h3>Films</h3><p>Launch films and reels cut from the same scenes and footage, sized for every screen.</p></li>
-        <li class="item"><p class="n mono">04</p><h3>After launch</h3><p>Analytics, Search Console, SEO and a blog that keeps the site found.</p></li>
+      <ol class="st-cards">
+        <li class="st-card"><i class="gl g-circle" aria-hidden="true"></i><p class="n mono">01</p><h3>Websites</h3><p>Custom sites, hand-coded or on WordPress, from a single launch page to a full store.</p></li>
+        <li class="st-card"><i class="gl g-square" aria-hidden="true"></i><p class="n mono">02</p><h3>3D and motion</h3><p>Scenes made in Blender that play as you scroll, light enough for a phone.</p></li>
+        <li class="st-card"><i class="gl g-tri" aria-hidden="true"></i><p class="n mono">03</p><h3>Films</h3><p>Launch films and reels cut from the same scenes and footage, sized for every screen.</p></li>
+        <li class="st-card"><i class="gl g-ring" aria-hidden="true"></i><p class="n mono">04</p><h3>After launch</h3><p>Analytics, Search Console, SEO and a blog that keeps the site found.</p></li>
       </ol>
-    </section>
+    </div>
+  </section>
 
-    <section class="sec" aria-labelledby="range-h">
-      <div class="sec-h">
+  <!-- a site we built: its hero film on a computer that faces you straight on -->
+  <section class="st-live" id="live" data-ab aria-labelledby="live-h">
+    <div class="live-stage">
+      <div class="ab" aria-hidden="true">
+        <i class="sh disc" style="--x:3%;--y:84%;--s:clamp(60px,6.5vw,100px);--v:-.08;--r:0"></i>
+        <i class="sh ring" style="--x:78%;--y:-8%;--s:clamp(200px,26vw,400px);--v:.2;--r:-5"></i>
+        <i class="sh tri" style="--x:92%;--y:76%;--s:clamp(50px,5vw,80px);--v:-.4;--r:30"></i>
+        <i class="sh nm dots" style="--x:28%;--y:84%;--s:clamp(80px,9vw,130px);--v:.25;--r:0"></i>
+      </div>
+      <div class="wrap live-grid">
+        <div class="live-copy">
+          <p class="k mono">Live · The Scent Standard</p>
+          <h2 class="xw" id="live-h">A site you walk into.</h2>
+          <p class="lede">A scenting brand for homes and businesses. We redesigned its store as an editorial site on WordPress and WooCommerce, with a filmed hero, memberships and a journal.</p>
+          <p class="live-links"><a class="ext mono" href="https://thescentstandard.com/" target="_blank" rel="noopener">thescentstandard.com <span aria-hidden="true">↗</span></a><a class="ext mono" href="../work/#the-scent-standard">The project <span aria-hidden="true">→</span></a></p>
+        </div>
+        <div class="mon-wrap">
+          <figure class="mon">
+            <div class="mon-body"><div class="mon-screen">
+              <video muted loop playsinline preload="none" disablepictureinpicture poster="../assets/clips/tss-poster.webp" data-d="../assets/clips/tss-d.mp4" data-s="../assets/clips/tss-s.mp4" aria-label="The Scent Standard's hero film: a bottle of Kauai fragrance oil, friends on a garden terrace, a closet, and the Signature and Accent diffusers."></video>
+            </div><i class="mon-dot" aria-hidden="true"></i></div>
+            <div class="mon-neck" aria-hidden="true"></div>
+            <div class="mon-foot" aria-hidden="true"></div>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="st-sec" data-ab aria-labelledby="range-h">
+    <div class="ab" aria-hidden="true">
+      <i class="sh disc" style="--x:84%;--y:30%;--s:clamp(110px,13vw,200px);--v:-.25;--r:0"></i>
+      <i class="sh nm sq" style="--x:2%;--y:6%;--s:clamp(46px,5vw,76px);--v:.3;--r:-25"></i>
+    </div>
+    <div class="wrap">
+      <div class="st-h">
         <h2 class="xw" id="range-h">From real estate to fitness to food.</h2>
         <p class="lede">Different worlds, same rule: the site has to feel like the place, and work like a shop window.</p>
       </div>
-      <figure class="art range-art">
+      <figure class="art st-range">
         <picture>
           <source type="image/avif" srcset="../assets/stills/d/range.avif">
           <img src="../assets/stills/d/range.jpg" alt="A house, a dumbbell and an ice cream cone on the lit floor of our set." width="1600" height="900" loading="lazy" decoding="async">
         </picture>
       </figure>
-      <ul class="grid3">
-        <li class="item"><p class="n mono">Real estate</p><h3>Films and launch sites</h3><p>Listing films, launch pages and e-brochures that sell the address before the showing.</p></li>
-        <li class="item"><p class="n mono">Fitness and wellness</p><h3>Booking and memberships</h3><p>Class schedules, memberships and booking that take a tap, not a phone call.</p></li>
-        <li class="item"><p class="n mono">Food and drink</p><h3>Menus and reservations</h3><p>Menus that read on a phone, events that fill the room, and a table one tap away.</p></li>
+      <ul class="st-cards st-three">
+        <li class="st-card"><i class="gl g-circle" aria-hidden="true"></i><p class="n mono">Real estate</p><h3>Films and launch sites</h3><p>Listing films, launch pages and e-brochures that sell the address before the showing.</p></li>
+        <li class="st-card"><i class="gl g-square" aria-hidden="true"></i><p class="n mono">Fitness and wellness</p><h3>Booking and memberships</h3><p>Class schedules, memberships and booking that take a tap, not a phone call.</p></li>
+        <li class="st-card"><i class="gl g-tri" aria-hidden="true"></i><p class="n mono">Food and drink</p><h3>Menus and reservations</h3><p>Menus that read on a phone, events that fill the room, and a table one tap away.</p></li>
       </ul>
-    </section>
+    </div>
+  </section>
 
-    <section class="sec" aria-labelledby="how-h">
-      <div class="sec-h">
+  <section class="st-sec" data-ab aria-labelledby="how-h">
+    <div class="ab" aria-hidden="true">
+      <i class="sh ring" style="--x:-8%;--y:20%;--s:clamp(150px,18vw,280px);--v:.18;--r:8"></i>
+      <i class="sh tri" style="--x:90%;--y:4%;--s:clamp(60px,6vw,100px);--v:-.28;--r:-22"></i>
+    </div>
+    <div class="wrap">
+      <div class="st-h">
         <h2 class="xw" id="how-h">How we work</h2>
         <p class="lede">You see the site moving before we write the code, so nothing is a surprise at launch.</p>
       </div>
-      <ol class="grid4">
-        <li class="item"><p class="n mono">Step 1</p><h3>Plan</h3><p>A one-page plan: what the site has to do, the moments it is built around, and what it weighs.</p></li>
-        <li class="item"><p class="n mono">Step 2</p><h3>Block-out</h3><p>We build the scene in Blender and show you stills and a short film of the page.</p></li>
-        <li class="item"><p class="n mono">Step 3</p><h3>Build</h3><p>Coded by hand, checked on phones and big screens, at every size in between.</p></li>
-        <li class="item"><p class="n mono">Step 4</p><h3>Launch</h3><p>Speed, search and analytics set up from day one, and we stay on for what comes next.</p></li>
+      <ol class="st-path">
+        <li><i class="gl g-circle" aria-hidden="true"></i><p class="n mono">Step 1</p><h3>Plan</h3><p>A one-page plan: what the site has to do, the moments it is built around, and what it weighs.</p></li>
+        <li><i class="gl g-square" aria-hidden="true"></i><p class="n mono">Step 2</p><h3>Block-out</h3><p>We build the scene in Blender and show you stills and a short film of the page.</p></li>
+        <li><i class="gl g-tri" aria-hidden="true"></i><p class="n mono">Step 3</p><h3>Build</h3><p>Coded by hand, checked on phones and big screens, at every size in between.</p></li>
+        <li><i class="gl g-ring" aria-hidden="true"></i><p class="n mono">Step 4</p><h3>Launch</h3><p>Speed, search and analytics set up from day one, and we stay on for what comes next.</p></li>
       </ol>
-    </section>
+    </div>
+  </section>
 
-    <section class="sec" aria-labelledby="rules-h">
-      <div class="sec-h">
+  <section class="st-sec" data-ab aria-labelledby="rules-h">
+    <div class="ab" aria-hidden="true">
+      <i class="sh dots" style="--x:82%;--y:10%;--s:clamp(100px,11vw,170px);--v:-.2;--r:0"></i>
+      <i class="sh disc" style="--x:4%;--y:80%;--s:clamp(36px,3.6vw,56px);--v:.35;--r:0"></i>
+    </div>
+    <div class="wrap">
+      <div class="st-h">
         <h2 class="xw" id="rules-h">House rules</h2>
         <p class="lede">The things every site we make has to pass.</p>
       </div>
-      <ul class="grid4">
-        <li class="item"><p class="n mono">Light</p><h3>The first screen stays under 200 KB</h3><p>The picture shows first; the film loads after.</p></li>
-        <li class="item"><p class="n mono">Calm</p><h3>Motion steps aside</h3><p>Anyone who asks their device for less motion gets still frames instead.</p></li>
-        <li class="item"><p class="n mono">Found</p><h3>Built for search</h3><p>Clean headings, real text, schema and a sitemap on every page.</p></li>
-        <li class="item"><p class="n mono">Phone first</p><h3>Made for the thumb</h3><p>Every page is checked on a phone before anything else.</p></li>
+      <ul class="st-cards">
+        <li class="st-card"><i class="gl g-circle" aria-hidden="true"></i><p class="n mono">Light</p><h3>The first screen stays under 200 KB</h3><p>The picture shows first; the film loads after.</p></li>
+        <li class="st-card"><i class="gl g-square" aria-hidden="true"></i><p class="n mono">Calm</p><h3>Motion steps aside</h3><p>Anyone who asks their device for less motion gets still frames instead.</p></li>
+        <li class="st-card"><i class="gl g-tri" aria-hidden="true"></i><p class="n mono">Found</p><h3>Built for search</h3><p>Clean headings, real text, schema and a sitemap on every page.</p></li>
+        <li class="st-card"><i class="gl g-ring" aria-hidden="true"></i><p class="n mono">Phone first</p><h3>Made for the thumb</h3><p>Every page is checked on a phone before anything else.</p></li>
       </ul>
-    </section>
+    </div>
+  </section>
 
-    <section class="cta-band" aria-label="Start a project">
+  <section class="st-sec st-end" data-ab aria-label="Start a project">
+    <div class="ab" aria-hidden="true">
+      <i class="sh ring" style="--x:50%;--y:50%;--s:clamp(260px,34vw,520px);--v:-.12;--r:4"></i>
+      <i class="sh disc" style="--x:68%;--y:14%;--s:clamp(44px,4.4vw,70px);--v:.3;--r:0"></i>
+      <i class="sh sq" style="--x:24%;--y:76%;--s:clamp(44px,4.4vw,70px);--v:-.3;--r:28"></i>
+    </div>
+    <div class="wrap">
       <h2 class="xw">Your move.</h2>
       <a class="btn" href="../contact/">Start a project <span aria-hidden="true">→</span></a>
-    </section>
-  </div>
+    </div>
+  </section>
 </main>
 
 <footer class="ft">

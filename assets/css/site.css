@@ -453,10 +453,123 @@ html.scrub [data-stars]{background:transparent}
 html.intro-on:not(.intro-free),html.intro-on:not(.intro-free) body{overflow:hidden}
 .intro-box{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden}
 .intro-box video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.intro-skip{position:absolute;right:var(--gut);bottom:calc(var(--s4) + env(safe-area-inset-bottom,0px));min-height:44px;padding:0 18px;
-  border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(0,0,0,.35);color:#fff;font-size:12px;cursor:pointer;transition:opacity .3s,border-color .2s}
-.intro-skip:hover{border-color:#fff}
+.intro-skip{position:absolute;left:50%;bottom:calc(var(--s4) + env(safe-area-inset-bottom,0px));display:grid;place-items:center;width:56px;height:56px;
+  margin-left:-28px;padding:0;border:1px solid rgba(255,255,255,.4);border-radius:50%;background:rgba(0,0,0,.3);color:#fff;cursor:pointer;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:opacity .3s,border-color .2s,background .2s;animation:st-bob 1.9s cubic-bezier(.45,0,.55,1) infinite}
+.intro-skip:hover{border-color:#fff;background:rgba(0,0,0,.5)}
+@keyframes st-bob{50%{transform:translateY(7px)}}
 .intro.landing .intro-skip{opacity:0;pointer-events:none}
+
+/* ------------------------------------------------------------------ studio page, abstract (2026-12-06)
+   Shapes in the set's colors float in every section and drift at their own speed (studio.js sets each section's --d,
+   its distance in px from the middle of the screen; a shape moves --v px for each of them and turns --r/50 degrees).
+   The Scent Standard's hero film plays on a clay computer that faces you straight on, no tilt (Paco, 12/6). */
+.st{position:relative;z-index:1;overflow-x:clip}   /* the shapes may drift past the edges, never widen the page */
+.st-sec,.st-live{position:relative;isolation:isolate}
+.st-sec{padding:var(--s7) 0}
+.st-top{padding:var(--s6) 0 var(--s7)}
+.ab{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.st-sec .ab{overflow:visible}
+.st-sec.st-end .ab{overflow:hidden}      /* nothing drifts into the footer */
+.sh{position:absolute;left:var(--x);top:var(--y);display:block;width:var(--s);height:var(--s);will-change:transform;--k:1;
+  transform:translate3d(0,calc(var(--d,0) * var(--v) * var(--k) * 1px),0) rotate(calc(var(--d,0) * var(--r) * .02deg))}
+.sh.ring{border-radius:50%;background:conic-gradient(from 210deg,#ffd23f,#ff2a12,#d4147a,#5a1cff,#1430ff,#ffd23f);opacity:.75;
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px))}
+.sh.disc{border-radius:50%;background:var(--ball);box-shadow:0 0 calc(var(--s) * .6) rgba(255,90,68,.3)}
+.sh.sq{padding:2px;border-radius:6px;background:var(--grad);opacity:.85;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.sh.tri{clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(160deg,#ffb03d,#ff2a12 35%,#d4147a 65%,#5a1cff);opacity:.8}
+.sh.dots{border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55) 1.3px,transparent 1.8px) 0 0/15px 15px;opacity:.55}
+.sh.bar{height:calc(var(--s) * .14);border-radius:999px;background:var(--grad);opacity:.75}
+
+.st-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s5);align-items:center}
+.st-head .k{margin-bottom:var(--s2)}
+.st-head h1{font-size:clamp(44px,6.6vw,120px)}
+.st-head .lede{margin-top:var(--s3)}
+.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
+.studio-art{border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+
+.st-h{max-width:52rem;margin-bottom:var(--s5)}
+.st-h h2{font-size:clamp(36px,4.8vw,84px)}
+.st-h .lede{margin-top:var(--s2)}
+
+/* the glyphs: the set's shapes, one per card */
+.gl{display:block;width:44px;height:44px;margin-bottom:var(--s3);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.g-circle{border-radius:50%;background:var(--ball)}
+.g-square{border-radius:7px;background:linear-gradient(135deg,#ffd23f,#ff6a14 45%,#ff2a12);transform:rotate(12deg)}
+.g-tri{clip-path:polygon(50% 3%,97% 94%,3% 94%);background:linear-gradient(160deg,#ffb03d,#d4147a 60%,#5a1cff)}
+.g-ring{border-radius:50%;background:conic-gradient(from 200deg,#ffd23f,#ff2a12,#d4147a,#5a1cff,#1430ff,#ffd23f);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px))}
+.st-card:hover .gl,.st-path li:hover .gl{transform:rotate(90deg) scale(1.1)}
+.st-card:hover .g-square{transform:rotate(102deg) scale(1.1)}
+
+.st-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s5) var(--s4);align-items:start}
+.st-cards.st-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.st-cards:not(.st-three) .st-card:nth-child(even){margin-top:var(--s5)}   /* a loose, staggered row */
+.st-card .n,.st-path .n{font-size:12px;color:#ff8a6a;margin-bottom:var(--s1)}
+.st-card h3,.st-path h3{font-size:clamp(20px,1.5vw,26px);font-weight:800;font-stretch:112%;line-height:1.15}
+.st-card p:not(.n),.st-path p:not(.n){margin-top:12px;color:var(--ink-2);font-size:max(16px,.95em)}
+
+.st-range{aspect-ratio:21/9;border-radius:999px;margin-bottom:var(--s6);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.st-range img{object-position:50% 62%}
+
+/* how we work: the four glyphs on one gradient line that draws as the section comes up (--q, studio.js) */
+.st-path{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4)}
+.st-path::before{content:"";position:absolute;left:22px;right:calc(25% - 22px);top:21px;height:2px;background:var(--grad);
+  transform-origin:0 50%;transform:scaleX(var(--q,1))}
+.st-path li{position:relative}
+.st-path .gl{position:relative;z-index:1}
+
+.st-end{text-align:center;padding:var(--s8) 0}
+.st-end h2{font-size:clamp(56px,9vw,160px);margin-bottom:var(--s4)}
+
+/* the computer, straight on */
+.live-stage{position:relative;padding:var(--s7) 0}
+.live-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s5);align-items:center;width:100%}
+.live-copy .k{margin-bottom:var(--s2)}
+.live-copy h2{font-size:clamp(36px,4.4vw,78px)}
+.live-copy .lede{margin-top:var(--s2)}
+.live-links{display:flex;flex-wrap:wrap;column-gap:var(--s4)}
+.mon-body{position:relative;padding:1.5% 1.5% 4.4%;border-radius:clamp(10px,1.4vw,20px);
+  background:linear-gradient(165deg,#faf8f6,#e3dedb 55%,#c5beba);box-shadow:0 50px 90px rgba(0,0,0,.55),inset 0 1px 0 #fff}
+.mon-screen{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:clamp(4px,.6vw,8px);background:#e9e4df}
+.mon-screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mon-dot{position:absolute;left:50%;bottom:1.5%;width:clamp(6px,.6vw,9px);height:clamp(6px,.6vw,9px);transform:translateX(-50%);border-radius:50%;background:var(--ball)}
+.mon-neck{width:13%;height:clamp(34px,5.4vw,84px);margin:0 auto;background:linear-gradient(90deg,#b8b1ad,#efebe8 50%,#b8b1ad);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
+.mon-foot{width:34%;height:clamp(8px,1vw,14px);margin:0 auto;border-radius:8px 8px 3px 3px;background:linear-gradient(#f3f0ed,#c4bdb9);box-shadow:0 18px 30px rgba(0,0,0,.45)}
+
+@media (max-width:900px){
+  .st-head{grid-template-columns:1fr;gap:var(--s4)}
+  .st-cards,.st-cards.st-three{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .st-path{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--s5)}
+  .st-path::before{display:none}
+  .live-grid{grid-template-columns:1fr;gap:var(--s4)}
+  .mon-wrap{max-width:640px}
+}
+@media (max-width:640px){
+  .st-sec{padding:var(--s5) 0}
+  .st-top{padding:var(--s4) 0 var(--s5)}
+  .st-h{margin-bottom:var(--s4)}
+  .st-cards,.st-cards.st-three{grid-template-columns:1fr;gap:var(--s4)}
+  .st-cards:not(.st-three) .st-card:nth-child(even){margin-top:0}
+  .st-card{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:var(--s3)}
+  .st-card .gl{grid-row:1 / span 3;margin:2px 0 0}
+  .st-range{aspect-ratio:4/3;border-radius:40% 40% 40% 40% / 30% 30% 30% 30%;margin-bottom:var(--s4)}
+  .st-path{grid-template-columns:1fr;row-gap:var(--s4)}
+  .st-path li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:var(--s3)}
+  .st-path .gl{grid-row:1 / span 3;margin:2px 0 0}
+  .st-path::before{display:block;left:21px;right:auto;top:22px;bottom:22px;width:2px;height:auto;transform-origin:50% 0;transform:scaleY(var(--q,1))}
+  .st-end{padding:var(--s6) 0}
+  .sh{--k:.5;opacity:.5}                  /* phones: text runs the full width, so the shapes drift less and stay faint */
+  .sh.nm{display:none}
+  .live-stage{padding:var(--s5) 0}
+  .live-copy .lede{font-size:16px}
+  .live-links .ext{margin-top:var(--s2)}
+}
+@media (prefers-reduced-motion:reduce){
+  .sh{transform:none}
+  .intro-skip{animation:none}
+}
 
 /* contact page */
 .contact-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,96px);align-items:start;padding-bottom:var(--s7)}
