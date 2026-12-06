@@ -37,7 +37,7 @@ assets/css/site.css   every style, one file
 assets/js/film.js     the scroll film (home and SEO; timings in each page); on phones the home film scrubs from single frames on a canvas (the hold's frames are drawn while the intro plays, so it hands over with no gap)
 assets/js/ring.js     the home ring of letters, drawn live over the film from just before the hold on, over the film's own letters at first (slow spin, faster and blurred as you scroll)
 assets/js/studio.js   the Studio page's intro film and its moving gradient
-assets/js/stars.js    little stars in the black around the section marked data-stars (home: "Two bars, two sites"; SEO: "Them vs. us")
+assets/js/stars.js    little stars in the black around the sections marked data-stars (home: "Two bars, two sites" and the work list; SEO: "Them vs. us")
 assets/js/site.js     header, menu, work list, concept clips (loaded ahead, "Loading video" until they play), footer year
 assets/js/contact.js  the contact form
 assets/film/d|m/      the home film in three chapters: d is 16:9 (desktop), m is 9:16 (phones)

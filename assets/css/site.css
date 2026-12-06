@@ -194,12 +194,16 @@ html.scrub body.home .hd .logo{opacity:var(--logo,0)}
 @media (min-width:1024px) and (min-aspect-ratio:4/5){html.scrub .rail{display:block}}
 
 /* ------------------------------------------------------------------ home: concepts */
-/* the little stars (stars.js): a fixed layer over the films' black and behind the concepts, which let them through;
-   with reduced motion a still field inside the concepts section */
+/* the little stars (stars.js): a fixed layer over the films' black and behind the concepts and the work list, which let
+   them through (the work list keeps its pictures and glow over them); with reduced motion a still field inside each */
 .stars{position:fixed;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
 .stars.still{position:absolute;z-index:0}
 html.scrub [data-stars]{background:transparent}
 [data-stars] > :not(.stars){position:relative;z-index:1}
+.work[data-stars] > .work-bg{position:absolute;z-index:auto}
+.work[data-stars] > .wl{z-index:2}
+.work-bg{transition:background-color .45s}
+.work-bg:has(img.on){background-color:#000}   /* a lit project's picture: the stars give way under it */
 .concepts{position:relative;z-index:2;background:#000;padding:var(--s8) var(--gut);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
 .c-copy{text-align:center;max-width:var(--max);margin:0 auto var(--s6)}
 .c-copy .k{margin-bottom:var(--s2)}
