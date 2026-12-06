@@ -35,6 +35,7 @@ assets/css/site.css   every style, one file
 assets/js/film.js     the scroll film (home and SEO; timings in each page)
 assets/js/ring.js     the home ring of letters, drawn live over the film from the hold on (slow spin, faster and blurred as you scroll)
 assets/js/studio.js   the Studio page's intro film and its moving gradient
+assets/js/stars.js    the home page's little stars, in the black from "Two bars, two sites" into the next chapter
 assets/js/site.js     header, menu, work list, concept clips, footer year
 assets/js/contact.js  the contact form
 assets/film/d|m/      the home film in three chapters: d is 16:9 (desktop), m is 9:16 (phones)

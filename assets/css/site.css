@@ -52,7 +52,13 @@ p{text-wrap:pretty}
 /* ------------------------------------------------------------------ header */
 .hd{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:var(--s2);
   height:var(--hd);padding:0 var(--gut);transition:background .3s,backdrop-filter .3s}
-.hd.solid{background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
+/* scrolled: a dark, blurred band behind the header that fades out at its foot (a flat band drew a hard line across
+   the home page's glow and films) */
+.hd::before{content:"";position:absolute;inset:0 0 -28px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:linear-gradient(rgba(0,0,0,.66),rgba(0,0,0,.58) 55%,rgba(0,0,0,0));
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+  -webkit-mask-image:linear-gradient(#000 50%,rgba(0,0,0,.6) 72%,transparent);mask-image:linear-gradient(#000 50%,rgba(0,0,0,.6) 72%,transparent)}
+.hd.solid::before{opacity:1}
 .logo{font-size:24px;letter-spacing:.02em;line-height:1;display:inline-flex;align-items:center;min-height:44px;transition:opacity .2s}
 .menu{display:flex;align-items:center;gap:clamp(18px,2.2vw,36px);font-size:13px}
 .menu a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink-2);transition:color .2s}
@@ -186,7 +192,13 @@ html.scrub body.home .hd .logo{opacity:var(--logo,0)}
 @media (min-width:1024px) and (min-aspect-ratio:4/5){html.scrub .rail{display:block}}
 
 /* ------------------------------------------------------------------ home: concepts */
-.concepts{position:relative;z-index:2;background:#030304;padding:var(--s8) var(--gut);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+/* the little stars (stars.js): a fixed layer over the films' black and behind the concepts, which let them through;
+   with reduced motion a still field inside the concepts section */
+.stars{position:fixed;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+.stars.still{position:absolute;z-index:0}
+html.scrub .concepts{background:transparent}
+.concepts > .c-copy,.concepts > .sites{position:relative;z-index:1}
+.concepts{position:relative;z-index:2;background:#000;padding:var(--s8) var(--gut);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
 .c-copy{text-align:center;max-width:var(--max);margin:0 auto var(--s6)}
 .c-copy .k{margin-bottom:var(--s2)}
 .c-copy .h{font-size:clamp(34px,3.8vw,72px)}
@@ -220,12 +232,18 @@ html.scrub body.home .hd .logo{opacity:var(--logo,0)}
 @media (max-width:440px){.uc{font-size:10.5px;letter-spacing:.06em;gap:8px;padding:6px 12px;white-space:nowrap}}
 
 /* ------------------------------------------------------------------ home: the work list */
-.work{position:relative;z-index:2;overflow:hidden;background:#030304;padding:calc(var(--hd) + var(--s7)) var(--gut) var(--s7);min-height:100vh;min-height:100svh;display:flex;align-items:center}
-.work-bg{position:absolute;inset:-4%;pointer-events:none}
-.work-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:blur(24px) saturate(1.05);transition:opacity .45s}
+.work{position:relative;z-index:2;background:#000;padding:calc(var(--hd) + var(--s7)) var(--gut) var(--s7);min-height:100vh;min-height:100svh;display:flex;align-items:center}
+.work-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.work-bg img{position:absolute;left:-4%;top:-4%;width:108%;height:108%;object-fit:cover;opacity:0;filter:blur(24px) saturate(1.05);transition:opacity .45s}
 .work-bg img.on{opacity:.42}
-.work::after{content:"";position:absolute;left:50%;top:-30vw;width:60vw;height:60vw;transform:translateX(-50%);pointer-events:none;
-  background:radial-gradient(closest-side,rgba(233,240,255,.16),rgba(233,240,255,.05) 55%,transparent)}
+/* the glow: a dim, cold light sitting on the line between the film above and the list, half in each, so the two meet
+   with no edge (the section no longer crops it); it breathes very slowly */
+.work::after{content:"";position:absolute;left:0;right:0;top:0;height:150vh;height:150lvh;transform:translateY(-50%);z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse max(48vw,55vh) 50% at 50% 50%,rgba(222,228,255,.15),rgba(200,204,255,.11) 12%,rgba(168,164,255,.074) 26%,
+    rgba(130,112,255,.044) 42%,rgba(108,84,240,.022) 60%,rgba(96,70,230,.008) 80%,rgba(96,70,230,0));
+  animation:glow 9s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.7}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.work::after{animation:none}}
 .wl{position:relative;z-index:2;width:100%;max-width:var(--max);margin:0 auto}
 .wl > .k{margin-bottom:var(--s4)}
 .rows li{border-top:1px solid var(--line)}
