@@ -10,7 +10,7 @@ The home page is one long scroll through a scene made in Blender: a ball in a ri
 |---|---|
 | `/` | Home: the scroll film, the two bar concepts, the work list (eight projects) and "Your move." |
 | `/work/` | Eight featured projects (The Scent Standard, 9450 Bay Drive with its e-brochure, One Kane, Côte de Mar, Louie Dager, Double Knot, and the Thorn and Las Rosas concepts), then fourteen more live sites in a grid, each with what we did |
-| `/studio/` | What we make, the range, how we work, house rules |
+| `/studio/` | An intro film (the pyramid and the cube going around it twice, from `blender/studio.py`) that shrinks into the picture at the top; a background gradient that moves as you scroll; what we make, the range, how we work, house rules |
 | `/seo/` | SEO for one payment: a second scroll film (four marble gods turn to face you), them vs. us, what it covers, answers |
 | `/contact/` | The project form and the email address |
 | `/404.html` | "Wrong door." for any missing address |
@@ -33,10 +33,14 @@ work/ studio/ seo/ contact/   one folder per page
 404.html              uses root paths (/assets/...), so it works at any missing address
 assets/css/site.css   every style, one file
 assets/js/film.js     the scroll film (home and SEO; timings in each page)
+assets/js/ring.js     the home ring of letters, drawn live over the film from the hold on (slow spin, faster and blurred as you scroll)
+assets/js/studio.js   the Studio page's intro film and its moving gradient
 assets/js/site.js     header, menu, work list, concept clips, footer year
 assets/js/contact.js  the contact form
 assets/film/d|m/      the home film in three chapters: d is 16:9 (desktop), m is 9:16 (phones)
 assets/film/seo/d|m/  the SEO page film in two chapters
+assets/film/ring/     the ring's letter sprites (d|m.webp) and where they go (d|m.json), from blender/anim.py --ring-out
+assets/film/studio/   the Studio intro, d|m, 720 and 1080
 assets/stills/        one still per moment, shown first and used when motion is off (seo/ for the SEO page)
 assets/clips/         the two bar concepts as short loops (opening animation, then the page scrolling), computer and phone
 assets/img/           screenshots of the work, clip posters, share image, icons

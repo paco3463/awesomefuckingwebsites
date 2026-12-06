@@ -5,6 +5,7 @@
    The page says where its films are and how they are timed in <script type="application/json" id="film">:
      src:  the video path, with {f} (d or m), {ch} (the chapter) and {r} (720 or 1080)
      logo: [from, to] film seconds over which the header logo fades in, or null (the logo is always there)
+     ring: {src} on the home page: ring.js draws the ring of letters over chapter A from the hold on
      ch:   per chapter (its data-ch): t0 and frames (where it sits in the film), intro (seconds that play by
            themselves when the page opens, first chapter only), segs [from, to, scroll weight in % of the screen
            height per second of film], veil [["in"|"out", from, to], ...] (the black between chapters)
@@ -48,6 +49,8 @@
   if (!A) return;
   let intro = "pending";            // pending → playing (or stepping) → done
   let introT = 0, vh = 0, lastW = 0, lastH = 0;
+  // for ring.js (the home page's ring of letters, drawn over chapter A)
+  window.AFW_FILM = { A, cfg: CFG, intro: () => intro };
 
   // ------------------------------------------------------------ layout: chapter lengths from the scroll weights
   function layout() {
@@ -149,7 +152,10 @@
         }
         else if (intro === "playing") {
           const vt = A.video.currentTime;
-          if (target > A.intro + 0.02 || vt >= A.intro || A.video.ended) { A.video.pause(); intro = "done"; c.cur = Math.max(vt, A.intro); }
+          if (target > A.intro + 0.02 || vt >= A.intro || A.video.ended) {
+            // a video paused mid-play can keep showing the frame before currentTime: seek, so the hold's own frame shows
+            A.video.pause(); intro = "done"; c.cur = Math.max(vt, A.intro); A.video.currentTime = c.cur - A.t0;
+          }
           else c.cur = vt;
           busy = true;
         } else {   // stepping: autoplay was refused, so seek through the intro by hand

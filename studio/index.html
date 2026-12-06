@@ -21,15 +21,22 @@
 <link rel="manifest" href="../site.webmanifest">
 <link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
-<script>document.documentElement.className="js"</script>
+<script>document.documentElement.className="js";(function(){try{var n=performance.getEntriesByType("navigation")[0];if(matchMedia("(prefers-reduced-motion: reduce)").matches||(navigator.connection&&navigator.connection.saveData)||location.hash||(n&&n.type==="back_forward"))return;document.documentElement.classList.add("intro-on")}catch(e){}})()</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"AboutPage","name":"Studio","url":"https://awesomefuckingwebsites.com/studio/",
  "about":{"@type":"Organization","@id":"https://awesomefuckingwebsites.com/#org","name":"awesomefuckingwebsites"},
  "isPartOf":{"@type":"WebSite","@id":"https://awesomefuckingwebsites.com/#site"}}
 </script>
 <script src="../assets/js/site.js" defer></script>
+<script src="../assets/js/studio.js" defer></script>
 </head>
 <body>
+<!-- the intro: the pyramid and the cube (blender/studio.py), then the film shrinks into the picture below (studio.js) -->
+<div class="intro" id="intro">
+  <div class="intro-box" aria-hidden="true"><video muted playsinline preload="auto" disablepictureinpicture></video></div>
+  <button class="intro-skip mono" type="button">Skip intro</button>
+</div>
+<div class="flow" aria-hidden="true"><i class="f1"></i><i class="f2"></i><i class="f3"></i></div>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="hd">
@@ -52,10 +59,12 @@
         <h1 class="xw">We build websites that move.</h1>
         <p class="lede">A small studio for custom websites with real 3D and motion. Every scene starts in Blender, every page is coded by hand, and everything is built to open fast on a phone.</p>
       </div>
-      <figure class="art">
+      <figure class="art studio-art">
         <picture>
-          <source type="image/avif" srcset="../assets/stills/d/float.avif">
-          <img src="../assets/stills/d/float.jpg" alt="Our set in Blender: a coral ball floating in a white half square, with stairs, a door, a pyramid and cubes between an orange and a blue light wall." width="1600" height="900" fetchpriority="high">
+          <source type="image/avif" srcset="../assets/stills/studio/m/end.avif" media="(max-aspect-ratio: 4/5)">
+          <source type="image/jpeg" srcset="../assets/stills/studio/m/end.jpg" media="(max-aspect-ratio: 4/5)">
+          <source type="image/avif" srcset="../assets/stills/studio/d/end.avif">
+          <img src="../assets/stills/studio/d/end.jpg" alt="Our set in Blender: a white pyramid with a coral cube floating beside it, between an orange and a blue light wall." width="1600" height="900" fetchpriority="high">
         </picture>
       </figure>
     </header>

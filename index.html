@@ -35,12 +35,13 @@
 </script>
 <script src="assets/js/site.js" defer></script>
 <script type="application/json" id="film">
-{"src":"assets/film/{f}/{ch}-{r}.mp4","logo":[6.2,6.5],"ch":{
- "a":{"t0":0,"frames":293,"intro":4.8,"segs":[[4.8,5.4,40],[5.4,6.2,45],[6.2,6.95,45],[6.95,9.1,50],[9.1,9.7333,45]],"veil":[["out",9.4,9.72]]},
+{"src":"assets/film/{f}/{ch}-{r}.mp4","logo":[6.6,6.9],"ring":{"src":"assets/film/ring/{f}"},"ch":{
+ "a":{"t0":0,"frames":293,"intro":4.8,"segs":[[4.8,5.4,60],[5.4,6.6,75],[6.6,7.35,45],[7.35,9.1,50],[9.1,9.7333,45]],"veil":[["out",9.4,9.72]]},
  "b":{"t0":13.4667,"frames":195,"segs":[[13.4667,14.75,45],[14.75,15.85,80],[15.85,16.75,45],[16.75,17.25,110],[17.25,18.4,45],[18.4,19.05,90],[19.05,19.9333,50]],"veil":[["in",13.4667,13.75],["out",19.6,19.92]]},
  "c":{"t0":21.4667,"frames":77,"segs":[[21.4667,22.8,50],[22.8,24.0,40]],"veil":[["in",21.4667,21.75]]}}}
 </script>
 <script src="assets/js/film.js" defer></script>
+<script src="assets/js/ring.js" defer></script>
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -61,8 +62,8 @@
 <main id="main">
   <h1 class="sr">awesomefuckingwebsites: custom websites with real 3D and motion, made in Blender and coded by hand</h1>
 
-  <!-- Chapter A: letters fly in, become a ring around the ball, leave through the top; then the range -->
-  <section class="chapter" id="opening" data-ch="a" aria-label="Opening" style="--len:330vh">
+  <!-- Chapter A: letters fly in and become a ring around the ball (the name; ring.js draws it from the hold on), it goes up with the ball; then the range -->
+  <section class="chapter" id="opening" data-ch="a" aria-label="Opening" style="--len:376vh">
     <div class="stage">
       <div class="film" aria-hidden="true"><div class="box">
         <picture class="poster">
@@ -79,12 +80,12 @@
           <source type="image/avif" srcset="assets/stills/m/circle.avif" media="(max-aspect-ratio: 4/5)">
           <source type="image/jpeg" srcset="assets/stills/m/circle.jpg" media="(max-aspect-ratio: 4/5)">
           <source type="image/avif" srcset="assets/stills/d/circle.avif">
-          <img src="assets/stills/d/circle.jpg" alt="Letters spun into a ring of light around a coral ball, between an orange and a blue light wall." width="1600" height="900" loading="lazy">
+          <img src="assets/stills/d/circle.jpg" alt="The name, AWESOME • FUCKING • WEBSITES, in a ring of letters turning slowly around a coral ball, between an orange and a blue light wall." width="1600" height="900" loading="lazy">
         </picture></div></div>
         <p class="copy hint mono">Scroll ↓</p>
       </div>
 
-      <div class="moment" data-t="6.55 6.95 9.1 9.4">
+      <div class="moment" data-t="6.95 7.35 9.1 9.4">
         <div class="still"><div class="box"><picture>
           <source type="image/avif" srcset="assets/stills/m/range.avif" media="(max-aspect-ratio: 4/5)">
           <source type="image/jpeg" srcset="assets/stills/m/range.jpg" media="(max-aspect-ratio: 4/5)">

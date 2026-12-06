@@ -99,6 +99,7 @@ p{text-wrap:pretty}
   -webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent,#000 3%,#000 97%,transparent),linear-gradient(to right,transparent,#000 2.5%,#000 97.5%,transparent);
   mask-composite:intersect}
 .box img,.box video,.box picture{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.box canvas.ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .still{position:absolute;inset:0}
 .copy{position:absolute;z-index:2}
 .copy .k{font-size:max(11px,calc(.95 * var(--u)));margin-bottom:max(12px,calc(1.2 * var(--u)))}
@@ -318,6 +319,31 @@ html.scrub body.home .hd .logo{opacity:var(--logo,0)}
 .item p{margin-top:12px;color:var(--ink-2);font-size:max(16px,.95em)}
 .range-art{aspect-ratio:21/9;margin-bottom:var(--s5)}
 .range-art img{object-position:50% 62%}
+/* studio page: the background, a long gradient in the set's colors and two soft lights, moves as the page scrolls
+   (--p, 0 at the top and 1 at the bottom, set by studio.js). Dark enough everywhere for the white and coral type. */
+.flow{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#000;--p:0}
+.flow i{position:absolute;left:0;top:0;display:block;will-change:transform}
+.flow .f1{width:100%;height:400%;transform:translate3d(0,calc(var(--p) * -75%),0);
+  background:linear-gradient(172deg,#000 0%,#14040a 9%,#3a0c06 21%,#4a1306 32%,#470a2c 45%,#280b58 58%,#0c1464 71%,#060a2a 86%,#000 100%)}
+.flow .f2,.flow .f3{width:110vmax;height:110vmax;margin:-55vmax 0 0 -55vmax}
+.flow .f2{background:radial-gradient(closest-side,rgba(255,106,20,.2),rgba(255,42,18,.08) 55%,transparent 72%);
+  transform:translate3d(calc(5vw + var(--p) * 90vw),calc(85vh - var(--p) * 55vh),0)}
+.flow .f3{background:radial-gradient(closest-side,rgba(90,28,255,.22),rgba(212,20,122,.1) 50%,transparent 72%);
+  transform:translate3d(calc(100vw - var(--p) * 90vw),calc(10vh + var(--p) * 80vh),0)}
+@media (prefers-reduced-motion:reduce){
+  .flow .f1{height:100%;transform:none;background:linear-gradient(172deg,#14040a,#3a0c06 30%,#470a2c 55%,#0c1464 85%,#060a2a)}
+  .flow .f2,.flow .f3{display:none}
+}
+/* studio page: the intro film (studio.js); the head script turns it on before the first paint */
+.intro{display:none}
+.intro-on .intro{display:block;position:fixed;inset:0;z-index:60;background:#000}
+html.intro-on:not(.intro-free),html.intro-on:not(.intro-free) body{overflow:hidden}
+.intro-box{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden}
+.intro-box video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.intro-skip{position:absolute;right:var(--gut);bottom:calc(var(--s4) + env(safe-area-inset-bottom,0px));min-height:44px;padding:0 18px;
+  border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(0,0,0,.35);color:#fff;font-size:12px;cursor:pointer;transition:opacity .3s,border-color .2s}
+.intro-skip:hover{border-color:#fff}
+.intro.landing .intro-skip{opacity:0;pointer-events:none}
 
 /* contact page */
 .contact-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,96px);align-items:start;padding-bottom:var(--s7)}
@@ -385,7 +411,7 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
   .proj{padding:var(--s5) 0;gap:var(--s4)}
   .sec-h{margin-bottom:var(--s4)}
   .ph-split{gap:var(--s4)}
-  .ph-split .art img{transform:scale(1.2)}
+  .studio-art{aspect-ratio:1/1}
   .contact-grid{padding-bottom:var(--s5)}
   .contact-side .art{aspect-ratio:1/1}
   .contact-side .art img{object-position:52% 60%}
