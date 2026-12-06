@@ -71,6 +71,8 @@
     }
   }
   function filmTime() {
+    const s = F.shown ? F.shown() : null;          // phones: the frames canvas (film.js) says what it shows
+    if (s !== null) return s;
     const v = A.video;
     if (!v || !A.ready) return null;
     if (v.requestVideoFrameCallback) return shownT === null ? null : A.t0 + shownT;
@@ -116,7 +118,7 @@
   }
 
   // ------------------------------------------------------------ the loop: runs while chapter A's ring can be seen
-  let raf = 0, last = 0, more = false;
+  let raf = 0, last = 0, more = false, drawnAt = -1, drawnT = null;
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }
   function frame(now) { raf = 0; tick(now); if (more) raf = requestAnimationFrame(frame); }
   function tick(now) {
@@ -130,13 +132,15 @@
       const target = D.omega + (W_FAST - D.omega) * smooth(clamp((t - D.live) / SPIN_UP, 0, 1));
       w += (target - w) * Math.min(1, dt * 5);
       phi += w * dt;
-      draw(t); on = true;
+      if (now !== drawnAt || t !== drawnT || !on) { draw(t); drawnAt = now; drawnT = t; }   // once per screen frame
+      on = true;
     } else if (on) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height); on = false; }
     // keep going while the ring is (or is about to be) on screen; a scroll or a new film frame starts it again
     const near = scrollY < A.top + A.D + innerHeight;
     more = !document.hidden && near && (show || F.intro() !== "done" || t === null);
     if (!more) last = 0;
   }
+  F.onFrame = (now) => { tick(now); if (more) kick(); };   // film.js: a new frame of chapter A is on the canvas
   addEventListener("scroll", kick, { passive: true });
   addEventListener("resize", kick);
   document.addEventListener("visibilitychange", kick);

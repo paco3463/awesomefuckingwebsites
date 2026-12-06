@@ -34,7 +34,7 @@ index.html            home
 work/ studio/ seo/ contact/   one folder per page
 404.html              uses root paths (/assets/...), so it works at any missing address
 assets/css/site.css   every style, one file
-assets/js/film.js     the scroll film (home and SEO; timings in each page)
+assets/js/film.js     the scroll film (home and SEO; timings in each page); on phones the home film scrubs from single frames on a canvas
 assets/js/ring.js     the home ring of letters, drawn live over the film from the hold on (slow spin, faster and blurred as you scroll)
 assets/js/studio.js   the Studio page's intro film and its moving gradient
 assets/js/stars.js    the home page's little stars, in the black from "Two bars, two sites" into the next chapter
@@ -42,6 +42,7 @@ assets/js/site.js     header, menu, work list, concept clips, footer year
 assets/js/contact.js  the contact form
 assets/film/d|m/      the home film in three chapters: d is 16:9 (desktop), m is 9:16 (phones)
 assets/film/seo/d|m/  the SEO page film in two chapters
+assets/film/seq/m/    phones: the home film's scrubbed parts as single frames (a/0144-0292, b, c; WebP 720x1280), blended two at a time
 assets/film/ring/     the ring's letter sprites (d|m.webp) and where they go (d|m.json), from blender/anim.py --ring-out
 assets/film/studio/   the Studio intro, d|m, 720 and 1080
 assets/stills/        one still per moment, shown first and used when motion is off (seo/ for the SEO page)

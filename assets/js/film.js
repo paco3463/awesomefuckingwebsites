@@ -6,6 +6,8 @@
      src:  the video path, with {f} (d or m), {ch} (the chapter) and {r} (720 or 1080)
      logo: [from, to] film seconds over which the header logo fades in, or null (the logo is always there)
      ring: {src} on the home page: ring.js draws the ring of letters over chapter A from the hold on
+     seq:  {src, f}: on the formats in f (phones), each chapter's scrubbed part as single frames, drawn on a canvas
+           ({n} is the chapter's own frame number, 4 digits); see "phones" below
      ch:   per chapter (its data-ch): t0 and frames (where it sits in the film), intro (seconds that play by
            themselves when the page opens, first chapter only), segs [from, to, scroll weight in % of the screen
            height per second of film], veil [["in"|"out", from, to], ...] (the black between chapters)
@@ -51,7 +53,10 @@
   let introT = 0, vh = 0, lastW = 0, lastH = 0;
   let blocked = false;              // the browser refused to play without a tap (iPhone Low Power Mode, data savers)
   // for ring.js (the home page's ring of letters, drawn over chapter A)
-  window.AFW_FILM = { A, cfg: CFG, intro: () => intro };
+  // shown(): the film time chapter A's frames canvas is showing (null while the video shows it); onFrame(now): ring.js
+  // sets it, and is called right after each such frame is drawn, so the ring moves in the same frame as the picture
+  window.AFW_FILM = { A, cfg: CFG, intro: () => intro, onFrame: null,
+    shown: () => (A.seq && A.seq.on && A.seq.drawn !== null ? A.t0 + A.seq.drawn / FPS : null) };
 
   // ------------------------------------------------------------ layout: chapter lengths from the scroll weights
   function layout() {
@@ -90,6 +95,10 @@
     return CFG.src.replace("{f}", f).replace("{ch}", c.key).replace("{r}", big ? "1080" : "720");
   }
   function attach(c) {
+    if (useSeq(c)) {
+      seqInit(c);
+      if (c !== A) { if (c.video) { c.video.remove(); c.video = null; } return; }   // the frames are the whole film
+    } else if (c.seq) seqDrop(c);
     if (c.video && c.fmt === fmt()) return;
     if (c.video) { c.video.remove(); c.video = null; }
     const v = document.createElement("video");
@@ -140,6 +149,117 @@
     kick();
   }
 
+  // ------------------------------------------------------------ phones: the scrubbed film as single frames
+  // A phone's browser seeks a video slowly, so a film scrubbed by the scroll steps and stalls there. On the formats in
+  // CFG.seq.f each chapter's scrubbed part comes as single frames instead, drawn on a canvas over the film: no seeking,
+  // any frame at once, and the two frames either side of the film time blended, so the picture moves between the
+  // film's 30 frames a second as smoothly as the finger (at rest it settles on a whole frame). The frames load coarse
+  // to fine (every 16th first), so it scrubs from the start; the ones around the current frame are decoded ahead, more
+  // of them in the direction of travel, and drawing never waits for one (it shows the nearest one that's ready).
+  // Chapter A's intro still plays as video, and the frames take over at the hold; once a chapter's frames are all in,
+  // the next chapter's start loading. If a chapter's frames can't be had, it falls back to its video.
+  const SEQ = CFG.seq && window.fetch && window.URL && URL.createObjectURL ? CFG.seq : null;
+  const useSeq = (c) => !!SEQ && !c.noSeq && SEQ.f.includes(fmt()) && !(navigator.connection && navigator.connection.saveData);
+  const seqSrc = (c, n) => SEQ.src.replace("{f}", fmt()).replace("{ch}", c.key).replace("{n}", String(n).padStart(4, "0"));
+  function seqInit(c) {
+    if (c.seq && c.seq.fmt === fmt()) return;
+    if (c.seq) seqDrop(c);
+    const s0 = c.intro ? Math.round(c.intro * FPS) : 0, s1 = c.frames - 1;
+    const cv = document.createElement("canvas");
+    cv.className = "seq"; cv.setAttribute("aria-hidden", "true"); cv.width = 720; cv.height = 1280;
+    c.box.insertBefore(cv, c.box.querySelector("canvas.ring"));   // over the film, under the ring
+    const order = [], seen = new Set(), add = (n) => { if (n >= s0 && n <= s1 && !seen.has(n)) { seen.add(n); order.push(n); } };
+    add(s0);
+    for (let step = 16; step >= 1; step >>= 1) for (let n = s0; n <= s1; n += step) add(n);
+    add(s1);
+    c.seq = { fmt: fmt(), cv, g: cv.getContext("2d"), s0, s1, order, next: 0, busy: 0, fails: 0, done: false, started: false,
+              url: new Map(), img: new Map(), dec: 0, sized: false, on: false, disp: null, drawn: null, key: "", fc: null, dir: 1 };
+  }
+  function seqDrop(c) {
+    const q = c.seq;
+    if (!q) return;
+    q.cv.remove(); q.url.forEach((u) => URL.revokeObjectURL(u)); q.img.clear(); c.seq = null;
+  }
+  function seqFail(c) { seqDrop(c); c.noSeq = true; kick(); }
+  function seqPump(c) {
+    const q = c.seq;
+    if (!q) return;
+    q.started = true;
+    while (q.busy < 6 && q.next < q.order.length) {
+      const n = q.order[q.next++];
+      q.busy++;
+      fetch(seqSrc(c, n)).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then((b) => {
+        if (c.seq !== q) return;
+        q.busy--; q.url.set(n, URL.createObjectURL(b)); seqPump(c); kick();
+      }, () => {
+        if (c.seq !== q) return;
+        q.busy--;
+        if (++q.fails > 6) seqFail(c); else { q.order.push(n); seqPump(c); }
+      });
+    }
+    if (q.next >= q.order.length && q.busy === 0 && !q.done) {   // all in: on to the next chapter's frames
+      q.done = true;
+      const nx = chapters[chapters.indexOf(c) + 1];
+      if (nx && useSeq(nx)) { seqInit(nx); if (!nx.seq.started) seqPump(nx); }
+    }
+  }
+  // keep the frames around f decoded (ahead: how many in the direction of travel); let go of the rest
+  function seqDecode(c, f, ahead) {
+    const q = c.seq, i0 = Math.floor(f), d = q.dir;
+    const want = [i0, i0 + 1];
+    for (let k = 1; k <= ahead; k++) { want.push(d > 0 ? i0 + 1 + k : i0 - k); if (k % 3 === 0) want.push(d > 0 ? i0 - k / 3 : i0 + 1 + k / 3); }
+    const keep = new Set(want.filter((n) => n >= q.s0 && n <= q.s1));
+    for (const n of [...q.img.keys()]) if (!keep.has(n) && Math.abs(n - f) > ahead + 4) q.img.delete(n);
+    for (const n of keep) {
+      if (q.dec >= 3) break;
+      if (q.img.has(n) || !q.url.has(n)) continue;
+      const im = new Image();
+      q.img.set(n, im); q.dec++;
+      im.src = q.url.get(n);
+      const fin = () => { q.dec--; if (c.seq === q) kick(); };
+      (im.decode ? im.decode() : new Promise((res, rej) => { im.onload = res; im.onerror = rej; })).then(() => {
+        im.ok = true;
+        if (!q.sized) { q.sized = true; q.cv.width = im.naturalWidth; q.cv.height = im.naturalHeight; q.key = ""; }
+        fin();
+      }, () => { if (q.img.get(n) === im) q.img.delete(n); fin(); });
+    }
+  }
+  // draw frame f (two frames blended when it falls between them); false if no frame near it is ready yet
+  function seqDraw(c, f) {
+    const q = c.seq, ok = (n) => { const im = q.img.get(n); return im && im.ok ? im : null; };
+    let n0 = Math.floor(f), u = f - n0, a = ok(n0), b = u > 0.004 ? ok(n0 + 1) : null;
+    if (!a && b && u > 0.5) { a = b; b = null; n0 += 1; u = 0; }
+    if (!a) {
+      let best = -1, bd = Infinity;
+      q.img.forEach((im, n) => { if (im.ok && Math.abs(n - f) < bd) { bd = Math.abs(n - f); best = n; } });
+      if (best < 0) return false;
+      a = q.img.get(best); n0 = best; u = 0; b = null;
+    }
+    if (!b) u = 0;
+    const key = n0 + "|" + (b ? u.toFixed(3) : "");
+    if (key === q.key) return true;
+    q.key = key; q.drawn = n0 + u;
+    const g = q.g, W = q.cv.width, H = q.cv.height;
+    g.globalAlpha = 1; g.drawImage(a, 0, 0, W, H);
+    if (b) { g.globalAlpha = u; g.drawImage(b, 0, 0, W, H); g.globalAlpha = 1; }
+    return true;
+  }
+  // one screen frame of a chapter shown as frames: true while the picture is still easing
+  function seqFrame(c, t, moving, dt, now) {
+    const q = c.seq;
+    if (c === A && intro !== "done") return false;        // the intro plays as video
+    const fc = clamp((t - c.t0) * FPS, q.s0, q.s1);
+    if (q.fc !== null && fc !== q.fc) q.dir = fc > q.fc ? 1 : -1;
+    q.fc = fc;
+    const goal = moving ? fc : Math.round(fc);             // at rest, a whole frame (no blend left on screen)
+    if (q.disp === null || !q.on) q.disp = goal;
+    else { const d = goal - q.disp; q.disp = Math.abs(d) < 0.01 ? goal : q.disp + d * Math.min(1, dt * (moving ? 60 : 14)); }
+    seqDecode(c, q.disp, 12);
+    if (seqDraw(c, q.disp) && !q.on) { q.on = true; q.cv.classList.add("on"); if (c.poster) c.poster.classList.add("gone"); }
+    if (c === A && q.on && window.AFW_FILM.onFrame) window.AFW_FILM.onFrame(now);
+    return q.disp !== goal;
+  }
+
   // chapter A opens by itself: the letters fly in and form the ring, then the scroll takes over
   function startIntro() {
     const v = A.video;
@@ -177,8 +297,18 @@
 
     for (const c of chapters) {
       const near = y + vh * 2 > c.top && y < c.top + c.D + vh * 2;
-      if (near) attach(c);
-      if (!(y + vh > c.top - 2 && y < c.top + c.D + vh)) { if (c.cur === null) c.cur = timeAt(c, y); continue; }
+      if (near) {
+        attach(c);
+        if (c.seq && !c.seq.started && (c !== A || A.ready || intro === "done")) seqPump(c);
+      }
+      if (!(y + vh > c.top - 2 && y < c.top + c.D + vh)) {
+        if (c.cur === null) c.cur = timeAt(c, y);
+        if (c.seq) {   // just off screen: the frame it will come in on, decoded; further away: nothing decoded
+          if (near && (c !== A || intro === "done")) seqDecode(c, clamp((timeAt(c, y) - c.t0) * FPS, c.seq.s0, c.seq.s1), 2);
+          else if (!near && c.seq.img.size) c.seq.img.clear();
+        }
+        continue;
+      }
       const target = timeAt(c, y);
       if (c.cur === null) c.cur = target;
 
@@ -204,7 +334,7 @@
       } else {
         const d = target - c.cur;
         if (Math.abs(d) < 0.0015) c.cur = target; else { c.cur += d * Math.min(1, dt * 9); busy = true; }
-        seek(c, c.cur);
+        if (!(c.seq && c.seq.on)) seek(c, c.cur);
       }
       const t = Math.min(c.cur, c.last);
       c.el.style.setProperty("--veil", c.veil(t).toFixed(3));
@@ -216,6 +346,7 @@
           m.el.classList.toggle("live", a > 0.5); m.a = a; m.k = k;
         }
       }
+      if (c.seq && seqFrame(c, t, c.cur !== target, dt, now)) busy = true;
       if (c.video && c.video.seeking) busy = true;
     }
 
