@@ -7,20 +7,23 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/site.css">
+<!-- Served for any missing address, at any depth: every link here is relative to this base, the site's root. On a
+     GitHub Pages preview (owner.github.io/<repo>/) the root is the repo's folder, so the base moves there. -->
+<base href="/">
+<script>if(/\.github\.io$/.test(location.hostname))document.querySelector("base").href="/"+location.pathname.split("/")[1]+"/"</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
 <script>document.documentElement.className="js"</script>
 </head>
 <body>
-<!-- Served for any missing address, so every link here starts at the site's root. -->
 <header class="hd">
-  <a class="logo xw" href="/" aria-label="awesomefuckingwebsites, home">AFW</a>
+  <a class="logo xw" href="./" aria-label="awesomefuckingwebsites, home">AFW</a>
   <nav aria-label="Main">
     <ul class="menu mono">
-      <li><a href="/work/">Work</a></li>
-      <li><a href="/studio/">Studio</a></li>
-      <li><a href="/seo/">SEO</a></li>
-      <li><a href="/contact/">Contact</a></li>
+      <li><a href="work/">Work</a></li>
+      <li><a href="studio/">Studio</a></li>
+      <li><a href="seo/">SEO</a></li>
+      <li><a href="contact/">Contact</a></li>
     </ul>
   </nav>
 </header>
@@ -29,7 +32,7 @@
     <p class="k mono">404</p>
     <h1 class="xw">Wrong door.</h1>
     <p class="lede">This page doesn't exist. The ball is still where we left it.</p>
-    <p><a class="btn" href="/">Back to the start <span aria-hidden="true">→</span></a></p>
+    <p><a class="btn" href="./">Back to the start <span aria-hidden="true">→</span></a></p>
   </section>
 </main>
 </body>
