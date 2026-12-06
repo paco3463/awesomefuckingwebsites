@@ -207,8 +207,7 @@ html.scrub body.home .hd .logo{opacity:var(--logo,0)}
 .browser .screen{aspect-ratio:1440/900}
 .phone .screen{aspect-ratio:390/844;border-radius:2.9cqw}
 .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
-.rec img{animation:shot 12s cubic-bezier(.65,0,.35,1) infinite both;animation-delay:calc(var(--i) * 3s - .6s)}
-@keyframes shot{0%{transform:translateY(100%)}5%,25%{transform:translateY(0)}30%,100%{transform:translateY(-100%)}}
+.screen video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 @media (max-width:760px){
   .sites{gap:var(--s3)}
   .devices{aspect-ratio:auto}
@@ -394,6 +393,4 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
-  .rec img{animation:none!important;transform:translateY(100%)}
-  .rec img:first-child{transform:none}
 }

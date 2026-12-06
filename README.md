@@ -33,12 +33,13 @@ work/ studio/ seo/ contact/   one folder per page
 404.html              uses root paths (/assets/...), so it works at any missing address
 assets/css/site.css   every style, one file
 assets/js/film.js     the scroll film (home and SEO; timings in each page)
-assets/js/site.js     header, menu, work list, footer year
+assets/js/site.js     header, menu, work list, concept clips, footer year
 assets/js/contact.js  the contact form
 assets/film/d|m/      the home film in three chapters: d is 16:9 (desktop), m is 9:16 (phones)
 assets/film/seo/d|m/  the SEO page film in two chapters
 assets/stills/        one still per moment, shown first and used when motion is off (seo/ for the SEO page)
-assets/img/           screenshots of the work, share image, icons
+assets/clips/         the two bar concepts as short loops (opening animation, then the page scrolling), computer and phone
+assets/img/           screenshots of the work, clip posters, share image, icons
 assets/fonts/         Archivo and Space Mono, self-hosted (OFL)
 ```
 

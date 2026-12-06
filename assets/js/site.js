@@ -37,5 +37,37 @@
     sec.querySelector(".rows").addEventListener("pointerleave", () => light(null));
   });
 
+  // the concept clips (a site's opening animation, then its page scrolling): nothing loads until the frames are
+  // near the screen, they play only while on it, and the computer and the phone start (and start over) together, so
+  // both show the same moment. Each clip ends on its own first frame, so the loop has no jump. With reduced motion
+  // or data saver on, the poster (that first frame) stays.
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData);
+  if (!calm && "IntersectionObserver" in window) {
+    document.querySelectorAll(".devices").forEach((box) => {
+      const vids = [...box.querySelectorAll("video[data-src]")];
+      if (!vids.length) return;
+      let on = false;
+      const shown = () => vids.filter((v) => v.offsetParent !== null);     // the computer is hidden on a narrow phone
+      const go = () => {
+        if (!on) return;
+        const s = shown();
+        s.forEach((v) => { if (!v.getAttribute("src")) { v.src = v.dataset.src; v.load(); } });
+        if (s.some((v) => v.readyState < 3)) return;                         // wait for all, so they start in step
+        s.forEach((v) => { if (v.ended) return; const p = v.play(); if (p) p.catch(() => {}); });   // one that is done waits for the rest
+      };
+      vids.forEach((v) => {
+        v.addEventListener("canplay", go); v.addEventListener("seeked", go);
+        v.addEventListener("ended", () => {
+          const s = shown();
+          if (s.every((x) => x.ended)) { s.forEach((x) => { x.currentTime = 0; }); go(); }
+        });
+      });
+      new IntersectionObserver((es) => {
+        on = es[es.length - 1].isIntersecting;
+        if (on) go(); else vids.forEach((v) => v.pause());
+      }, { rootMargin: "200px 0px" }).observe(box);
+    });
+  }
+
   document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
 })();
