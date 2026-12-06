@@ -285,6 +285,7 @@ html.scrub .concepts{background:transparent}
 .proj-text .k{margin-bottom:var(--s2)}
 .proj-text h2{font-size:clamp(36px,4.2vw,76px)}
 .proj-text p{margin-top:var(--s3);color:var(--ink-2);max-width:34em}
+.proj-text p strong{color:#fff;font-weight:700}
 .proj-text .uc{margin-top:var(--s3)}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--s3)}
 .tags li{font-size:11px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink-2)}
