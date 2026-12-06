@@ -181,6 +181,9 @@
     q.cv.remove(); q.url.forEach((u) => URL.revokeObjectURL(u)); q.img.clear(); c.seq = null;
   }
   function seqFail(c) { seqDrop(c); c.noSeq = true; kick(); }
+  // chapter A's media are in (its frames, or on a computer its intro has played): site.js can load the clips now
+  let filmSaid = false;
+  function filmIn() { if (!filmSaid) { filmSaid = true; document.dispatchEvent(new Event("afw:film")); } }
   function seqPump(c) {
     const q = c.seq;
     if (!q) return;
@@ -200,7 +203,12 @@
     if (q.next >= q.order.length && q.busy === 0 && !q.done) {   // all in: on to the next chapter's frames
       q.done = true;
       const nx = chapters[chapters.indexOf(c) + 1];
-      if (nx && useSeq(nx)) { seqInit(nx); if (!nx.seq.started) seqPump(nx); }
+      const next = () => { if (nx && useSeq(nx)) { seqInit(nx); if (!nx.seq.started) seqPump(nx); } };
+      if (c === A) {   // the page's clips (site.js) come first, they're on screen before the next chapter
+        filmIn();
+        if (document.querySelector("video.clip[data-src]")) { document.addEventListener("afw:clips", next, { once: true }); setTimeout(next, 6000); }
+        else next();
+      } else next();
     }
   }
   // keep the frames around f decoded (ahead: how many in the direction of travel); let go of the rest
@@ -349,6 +357,8 @@
       if (c.seq && seqFrame(c, t, c.cur !== target, dt, now)) busy = true;
       if (c.video && c.video.seeking) busy = true;
     }
+
+    if (intro === "done" && !(A.seq) && A.ready) filmIn();
 
     // the logo fades in at the film times the page gives (on the home, once the ring has left); the rail shows how
     // far down the page you are

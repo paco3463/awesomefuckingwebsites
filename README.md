@@ -37,8 +37,8 @@ assets/css/site.css   every style, one file
 assets/js/film.js     the scroll film (home and SEO; timings in each page); on phones the home film scrubs from single frames on a canvas
 assets/js/ring.js     the home ring of letters, drawn live over the film from the hold on (slow spin, faster and blurred as you scroll)
 assets/js/studio.js   the Studio page's intro film and its moving gradient
-assets/js/stars.js    the home page's little stars, in the black from "Two bars, two sites" into the next chapter
-assets/js/site.js     header, menu, work list, concept clips, footer year
+assets/js/stars.js    little stars in the black around the section marked data-stars (home: "Two bars, two sites"; SEO: "Them vs. us")
+assets/js/site.js     header, menu, work list, concept clips (loaded ahead, "Loading video" until they play), footer year
 assets/js/contact.js  the contact form
 assets/film/d|m/      the home film in three chapters: d is 16:9 (desktop), m is 9:16 (phones)
 assets/film/seo/d|m/  the SEO page film in two chapters
@@ -46,7 +46,7 @@ assets/film/seq/m/    phones: the home film's scrubbed parts as single frames (a
 assets/film/ring/     the ring's letter sprites (d|m.webp) and where they go (d|m.json), from blender/anim.py --ring-out
 assets/film/studio/   the Studio intro, d|m, 720 and 1080
 assets/stills/        one still per moment, shown first and used when motion is off (seo/ for the SEO page)
-assets/clips/         the two bar concepts as short loops (opening animation, then the page scrolling), computer and phone
+assets/clips/         the two bar concepts as short loops (opening animation, then the page scrolling), computer and phone (phone at crf 32)
 assets/img/           screenshots of the work, clip posters, share image, icons
 assets/fonts/         Archivo and Space Mono, self-hosted (OFL)
 ```

@@ -37,36 +37,94 @@
     sec.querySelector(".rows").addEventListener("pointerleave", () => light(null));
   });
 
-  // the concept clips (a site's opening animation, then its page scrolling): nothing loads until the frames are
-  // near the screen, they play only while on it, and the computer and the phone start (and start over) together, so
-  // both show the same moment. Each clip ends on its own first frame, so the loop has no jump. With reduced motion
-  // or data saver on, the poster (that first frame) stays.
+  // the concept clips (a site's opening animation, then its page scrolling). They load ahead of the screen: on the home
+  // page as soon as the film's first scene is in (film.js says "afw:film"), anywhere once they're within a screen and
+  // a half. Each is asked to play as it loads (Safari on a phone only loads a video it has been asked to play), then,
+  // off screen, waits on its first frame; they play only while on screen, and the computer and the phone start (and
+  // start over) together, so both show the same moment. Each clip ends on its own first frame, so the loop has no
+  // jump. "Loading video" shows on the phone until it plays; if the phone won't play it by itself (Low Power Mode) it
+  // says "Tap to play", and the first tap anywhere starts them all. Once the clips the film started are in, "afw:clips" lets film.js load
+  // its next scene. With reduced motion or data saver on, the poster (that first frame) stays.
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData);
   if (!calm && "IntersectionObserver" in window) {
+    const loaders = [], locked = new Set();
+    let pending = 0;
+    const GESTURES = ["touchend", "click", "keydown"];
+    const unlockAll = () => { GESTURES.forEach((e) => removeEventListener(e, unlockAll, true)); const l = [...locked]; locked.clear(); l.forEach((f) => f()); };
+    const settled = () => { if (--pending === 0) document.dispatchEvent(new Event("afw:clips")); };
     document.querySelectorAll(".devices").forEach((box) => {
       const vids = [...box.querySelectorAll("video[data-src]")];
       if (!vids.length) return;
-      let on = false;
+      const note = box.querySelector(".wait b");
+      let on = false, started = false, refused = false;
       const shown = () => vids.filter((v) => v.offsetParent !== null);     // the computer is hidden on a narrow phone
-      const go = () => {
-        if (!on) return;
-        const s = shown();
-        s.forEach((v) => { if (!v.getAttribute("src")) { v.src = v.dataset.src; v.load(); } });
-        if (s.some((v) => v.readyState < 3)) return;                         // wait for all, so they start in step
-        s.forEach((v) => { if (v.ended) return; const p = v.play(); if (p) p.catch(() => {}); });   // one that is done waits for the rest
+      box.classList.add("wait-on");
+      const unlock = () => {     // inside a tap: play them (which loads them, if they hadn't), then as usual
+        if (!refused) return;
+        refused = false; started = true; box.classList.remove("tap"); if (note) note.textContent = "Loading video";
+        shown().forEach((v) => {
+          if (!v.getAttribute("src")) { v.preload = "auto"; v.src = v.dataset.src; }
+          v.ok = false;
+          const p = v.play();
+          const fin = () => { if (!(on && shown().length === 1)) { v.pause(); if (v.currentTime) v.currentTime = 0; } v.ok = true; go(); };
+          if (p && p.then) p.then(fin, blocked); else fin();
+        });
       };
+      const blocked = () => {
+        if (refused) return;
+        refused = true; box.classList.add("tap"); if (note) note.textContent = "Tap to play";
+        if (!locked.size) GESTURES.forEach((e) => addEventListener(e, unlockAll, true));
+        locked.add(unlock);
+      };
+      const start = (v) => {
+        v.preload = "auto"; v.src = v.dataset.src; v.ok = false;
+        const fin = () => {
+          // a lone clip already on screen keeps playing; otherwise back to the first frame, to start with the other
+          if (!(on && shown().length === 1)) { v.pause(); if (v.currentTime) v.currentTime = 0; }
+          v.ok = true; go();
+        };
+        const p = v.play();
+        if (p && p.then) p.then(fin, blocked); else fin();
+      };
+      const go = () => {
+        if (!started) return;
+        const s = shown();
+        s.forEach((v) => { if (!v.getAttribute("src")) start(v); });
+        if (!on || s.some((v) => !v.ok || v.readyState < 3)) return;          // wait for all, so they start in step
+        s.forEach((v) => { if (v.ended || !v.paused) return; const p = v.play(); if (p) p.catch(blocked); });   // one that is done waits for the rest
+      };
+      const load = (counted) => {
+        if (started) return;
+        started = true;
+        if (counted) shown().forEach((v) => {
+          pending++;
+          let done = false;
+          const one = () => { if (!done) { done = true; settled(); } };
+          v.addEventListener("canplaythrough", one, { once: true }); v.addEventListener("error", one, { once: true });
+          setTimeout(one, 8000);
+        });
+        go();
+      };
+      loaders.push(load);
       vids.forEach((v) => {
         v.addEventListener("canplay", go); v.addEventListener("seeked", go);
+        v.addEventListener("playing", () => { if (on) box.classList.remove("wait-on"); });
+        v.addEventListener("error", () => box.classList.remove("wait-on"));     // can't be had: the poster, no note
         v.addEventListener("ended", () => {
           const s = shown();
           if (s.every((x) => x.ended)) { s.forEach((x) => { x.currentTime = 0; }); go(); }
         });
       });
+      new IntersectionObserver((es) => { if (es[es.length - 1].isIntersecting) load(false); },
+        { rootMargin: "150% 0px 150% 0px" }).observe(box);
       new IntersectionObserver((es) => {
         on = es[es.length - 1].isIntersecting;
-        if (on) go(); else vids.forEach((v) => v.pause());
-      }, { rootMargin: "200px 0px" }).observe(box);
+        if (on) { go(); if (shown().some((v) => !v.paused && v.readyState > 2)) box.classList.remove("wait-on"); }   // really playing
+        else vids.forEach((v) => v.pause());
+      }, { rootMargin: "120px 0px" }).observe(box);
     });
+    // the home film's first scene is in: load the clips now, before the next scene's frames
+    document.addEventListener("afw:film", () => loaders.forEach((l) => l(true)), { once: true });
   }
 
   document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });

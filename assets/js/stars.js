@@ -1,18 +1,21 @@
-/* stars.js: the home page's little stars, in the black between the range and the next scene.
+/* stars.js: little stars in the black between two film chapters, behind the section marked data-stars (the home
+   page's "Two bars, two sites", the SEO page's "Them vs. us").
 
-   From the moment "Two bars, two sites" rises out of the range's black, through that section, into the black that opens the next
+   From the moment that section rises out of the film's black, through it, into the black that opens the next
    chapter: small stars, and a few four-point sparkles in the set's own shape, drift about, twinkle, and sit at
-   different depths (as you scroll they slide up, the far ones less). They come in as the range goes dark and end as
-   the next chapter's film comes up out of the black. The canvas sits behind the concepts section's content and over
-   the films, so it only shows where they're black (the chapters' veils say how black they are).
+   different depths (as you scroll they slide up, the far ones less). They come in as the film above goes dark and
+   end as the next chapter's film comes up out of the black. The canvas sits behind the section's content and over
+   the films, so it only shows where they're black (the chapters' veils say how black they are). The chapters are the
+   section's neighbours.
 
-   With reduced motion they're a still field behind the concepts section only. */
+   With reduced motion they're a still field behind that section only. */
 (() => {
   "use strict";
   const root = document.documentElement;
-  const sec = document.getElementById("concepts");
+  const sec = document.querySelector("[data-stars]");
   if (!sec) return;
-  const chA = document.getElementById("opening"), chB = document.getElementById("studio-film");
+  const ch = (el) => (el && el.matches(".chapter") ? el : null);
+  const chA = ch(sec.previousElementSibling), chB = ch(sec.nextElementSibling);
   const live = root.classList.contains("scrub") && chA && chB;
 
   const cv = document.createElement("canvas");
@@ -117,10 +120,10 @@
   function gate() {
     const vh = innerHeight, on = (r) => r.bottom > 0 && r.top < vh;
     const ra = chA.getBoundingClientRect(), rc = sec.getBoundingClientRect(), rb = chB.getBoundingClientRect();
-    // they come in as "Two bars, two sites" rises into the screen (the range is dark by then), and stay
+    // they come in as the section rises into the screen (the film above is dark by then), and stay
     let g = smooth(seg(vh - rc.top, 0, vh * 0.55)), any = false;
     if (on(rc)) any = true;
-    if (on(ra)) { any = true; g = Math.min(g, smooth(seg(veil(chA, 0), 0.9, 1))); }        // never over the range itself
+    if (on(ra)) { any = true; g = Math.min(g, smooth(seg(veil(chA, 0), 0.9, 1))); }        // never over the film itself
     if (on(rb)) { any = true; g = Math.min(g, rb.top > -vh * 1.5 ? smooth(seg(veil(chB, 1), 0.3, 1)) : 0); }  // the next film coming up
     const near = rc.bottom > -vh * 2.5 && rc.top < vh * 2.5;
     return { g: any ? g : 0, near };
