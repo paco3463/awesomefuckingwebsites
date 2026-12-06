@@ -2,6 +2,8 @@
 
 The website of awesomefuckingwebsites, a studio for custom websites with real 3D and motion.
 
+Live preview: https://paco3463.github.io/awesomefuckingwebsites/
+
 The home page is one long scroll through a scene made in Blender: a ball in a ring, a house, a dumbbell and an ice cream cone, a floating set with stairs and a door, and an ending at "Your move." The film is pre-rendered, so it looks the same on every phone, and the scroll scrubs through it.
 
 ## Pages
