@@ -106,7 +106,7 @@ p{text-wrap:pretty}
   mask-composite:intersect}
 .box img,.box video,.box picture{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .box canvas.ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.box canvas.seq{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .15s}
+.box canvas.seq{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}
 .box canvas.seq.on{opacity:1}
 .still{position:absolute;inset:0}
 .copy{position:absolute;z-index:2}

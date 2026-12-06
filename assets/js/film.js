@@ -169,7 +169,7 @@
     cv.className = "seq"; cv.setAttribute("aria-hidden", "true"); cv.width = 720; cv.height = 1280;
     c.box.insertBefore(cv, c.box.querySelector("canvas.ring"));   // over the film, under the ring
     const order = [], seen = new Set(), add = (n) => { if (n >= s0 && n <= s1 && !seen.has(n)) { seen.add(n); order.push(n); } };
-    add(s0);
+    for (let n = s0; n <= s0 + 3; n++) add(n);             // the hold's own frames first: the hand-over needs them
     for (let step = 16; step >= 1; step >>= 1) for (let n = s0; n <= s1; n += step) add(n);
     add(s1);
     c.seq = { fmt: fmt(), cv, g: cv.getContext("2d"), s0, s1, order, next: 0, busy: 0, fails: 0, done: false, started: false,
@@ -327,10 +327,16 @@
           busy = true;
         }
         else if (intro === "playing") {
-          const vt = A.video.currentTime;
+          const vt = A.video.currentTime, q = A.seq;
+          // phones: while the intro plays, the hold's frames are decoded and drawn on the (still hidden) canvas, so it
+          // takes over in the very screen frame the intro ends: no seek (a phone can show nothing while a video
+          // seeks), no fade, and the ring and the ball never leave
+          if (q && q.url.has(q.s0)) { seqDecode(A, q.s0, 2); seqDraw(A, q.s0); }
           if (target > A.intro + 0.02 || vt >= A.intro || A.video.ended) {
-            // a video paused mid-play can keep showing the frame before currentTime: seek, so the hold's own frame shows
-            A.video.pause(); intro = "done"; c.cur = Math.max(vt, A.intro); A.video.currentTime = c.cur - A.t0;
+            A.video.pause(); intro = "done"; c.cur = Math.max(vt, A.intro);
+            // a computer has no frames: a video paused mid-play can keep showing the frame before currentTime, so
+            // seek, and the hold's own frame shows
+            if (!q) A.video.currentTime = c.cur - A.t0;
           }
           else c.cur = vt;
           busy = true;
