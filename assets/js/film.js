@@ -49,6 +49,7 @@
   if (!A) return;
   let intro = "pending";            // pending → playing (or stepping) → done
   let introT = 0, vh = 0, lastW = 0, lastH = 0;
+  let blocked = false;              // the browser refused to play without a tap (iPhone Low Power Mode, data savers)
   // for ring.js (the home page's ring of letters, drawn over chapter A)
   window.AFW_FILM = { A, cfg: CFG, intro: () => intro };
 
@@ -97,28 +98,65 @@
     v.setAttribute("aria-hidden", "true"); v.tabIndex = -1;
     v.src = src(c);
     c.fmt = fmt(); c.video = v; c.ready = false;
-    v.addEventListener("loadeddata", () => {
+    // the first frame is in: the poster goes. (Safari on a phone may say so only once the video plays, so listen for
+    // every sign of it.)
+    const EV = ["loadeddata", "canplay", "playing", "seeked", "timeupdate"];
+    const ok = () => {
+      if (c.video !== v || c.ready || v.readyState < 2) return;
       c.ready = true;
+      EV.forEach((e) => v.removeEventListener(e, ok));
       if (c.poster) c.poster.classList.add("gone");
-      if (c === A && intro === "pending") { if (A.intro) startIntro(); else intro = "done"; }
+      if (c === A && intro === "pending") startIntro();
       kick();
-    }, { once: true });
+    };
+    EV.forEach((e) => v.addEventListener(e, ok));
     if (c.poster) c.box.insertBefore(v, c.poster); else c.box.appendChild(v);
-    if (c !== A) {   // iOS buffers a muted inline video only once it has been played
-      const p = v.play();
-      if (p && p.then) p.then(() => v.pause()).catch(() => {});
+    // Safari on a phone loads a muted inline video only once it has been played. So every film plays as soon as it is
+    // on the page: chapter A plays its intro (it never waits for data that would never come), the others play for a
+    // moment and stop.
+    if (c === A && intro === "pending") startIntro(); else prime(c);
+  }
+  function prime(c) {
+    const v = c.video, p = v.play();
+    if (p && p.then) p.then(() => { if (!(c === A && intro === "playing")) v.pause(); kick(); }, refused);
+  }
+
+  // no autoplay: the films wait for the first tap, click or key, then load (and the intro plays, if it hasn't yet)
+  const GESTURES = ["touchend", "pointerup", "click", "keydown"];
+  function refused() {
+    if (blocked) return;
+    blocked = true;
+    GESTURES.forEach((e) => addEventListener(e, unlock, { capture: true, passive: true }));
+  }
+  function unlock() {
+    if (!blocked) return;
+    blocked = false;
+    GESTURES.forEach((e) => removeEventListener(e, unlock, { capture: true }));
+    for (const c of chapters) {
+      if (!c.video) continue;
+      if (c === A && intro === "pending") startIntro();
+      else if (!c.ready) prime(c);
     }
+    kick();
   }
 
   // chapter A opens by itself: the letters fly in and form the ring, then the scroll takes over
   function startIntro() {
-    if (intro !== "pending" || document.hidden) return;   // a background tab waits until it is seen
-    if (timeAt(A, scrollY) > A.intro + 0.01) { intro = "done"; return; }
     const v = A.video;
+    if (intro !== "pending" || document.hidden || !v) return;   // a background tab waits until it is seen
+    if (!A.intro || timeAt(A, scrollY) > A.intro + 0.01) { intro = "done"; prime(A); return; }
+    if (blocked) {   // no autoplay: once the frames are in, step through the intro by hand
+      if (A.ready) { intro = "stepping"; introT = 0; kick(); }
+      return;
+    }
     v.currentTime = 0;
     const p = v.play();
     intro = "playing";
-    if (p && p.catch) p.catch(() => { intro = "stepping"; introT = v.currentTime || 0; kick(); });
+    if (p && p.catch) p.catch(() => {
+      refused();
+      if (intro !== "playing") return;
+      intro = A.ready ? "stepping" : "pending"; introT = v.currentTime || 0; kick();
+    });
   }
 
   function seek(c, t) {
@@ -209,7 +247,11 @@
   PHONE.addEventListener && PHONE.addEventListener("change", () => { layout(); kick(); });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden && intro === "playing") { A.video.pause(); intro = "done"; }
-    if (!document.hidden && intro === "pending" && A.ready) { startIntro(); kick(); }
+    if (!document.hidden) {   // back on screen: start what waited, load what hasn't loaded
+      if (intro === "pending") startIntro();
+      for (const c of chapters) if (c.video && !c.ready && !(c === A && intro === "playing")) prime(c);
+      kick();
+    }
   });
   addEventListener("load", () => { layout(); kick(); });
 
