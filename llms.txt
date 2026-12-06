@@ -1,10 +1,12 @@
 # awesomefuckingwebsites
 
-> A studio for custom websites with real 3D and motion. Scenes are made in Blender, pages are coded by hand, and every site is built to open fast on a phone. We work across real estate, fitness and wellness, and food and drink.
+> A very creative website studio: custom websites with real 3D and motion for businesses, online stores, real estate and marketing agencies. Scenes are made in Blender, pages are coded by hand, and every site is built to open fast on a phone. We also set up tracking and send plain-English website reports every two weeks or every month, white-label for agencies.
 
 ## Pages
-- [Home](https://awesomefuckingwebsites.com/): the studio in one scroll, from the opening to "Your move."
+- [Home](https://awesomefuckingwebsites.com/): the studio in one scroll: who we build for (businesses, online stores, real estate, marketing agencies), the proof, the work, and "Your move."
 - [Work](https://awesomefuckingwebsites.com/work/): twenty live sites and two concepts. Featured: The Scent Standard, 9450 Bay Drive (with its e-brochure), One Kane, Côte de Mar (a $40 million home for sale in Miami Beach; search, speed and lead form; design by Loopt Media), Louie Dager, Double Knot, and two bar concepts still under construction, Thorn and Las Rosas. Fourteen more live sites in a grid, each with what we did.
 - [Studio](https://awesomefuckingwebsites.com/studio/): what we make, the range, how we work and our house rules.
 - [SEO](https://awesomefuckingwebsites.com/seo/): SEO for one payment, no monthly retainer. What one payment covers (audit, fixes on the site, speed, schema, service and local pages, Search Console and Analytics in the client's name, AI search, a plain-English handover) and straight answers, including why nobody honest can promise #1 on Google.
+- [Analytics](https://awesomefuckingwebsites.com/analytics/): tracking and automated website reports every two weeks or every month: visitors, leads, call taps, e-commerce sales, searches and speed, with every change made and what it did. Three sample reports (made-up businesses and numbers), what it's like for businesses and for marketing agencies (white-label reports, sites built under the agency's brand), and straight answers.
+- [Marketing](https://awesomefuckingwebsites.com/marketing/): more than websites: graphic design, full campaigns, Meta and Google ads, landing pages, email marketing, audience retention and full audits; work for Sexy Fish Miami (a vertical film with Dom Pérignon) and Invicta Watches, and email and print design; works with in-house teams and marketing agencies.
 - [Contact](https://awesomefuckingwebsites.com/contact/): start a project.

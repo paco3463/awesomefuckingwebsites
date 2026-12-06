@@ -1,5 +1,6 @@
 /* stars.js: little stars in the black between two film chapters, behind the sections marked data-stars (the home
-   page's "Two bars, two sites" and its work list, the SEO page's "Them vs. us").
+   page's studio pitch and its work list, the SEO page's "Them vs. us", the Analytics page's "Everything that ends in
+   money.").
 
    From the moment that section rises out of the film's black, through it, into the black that opens the next
    chapter: small stars, and a few four-point sparkles in the set's own shape, drift about, twinkle, and sit at

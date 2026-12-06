@@ -1,6 +1,6 @@
 # awesomefuckingwebsites
 
-The website of awesomefuckingwebsites, a studio for custom websites with real 3D and motion.
+The website of awesomefuckingwebsites, a creative website studio: custom websites with real 3D and motion, for businesses, stores and the marketing agencies behind them.
 
 Live preview: https://paco3463.github.io/awesomefuckingwebsites/
 
@@ -10,10 +10,12 @@ The home page is one long scroll through a scene made in Blender: a ball in a ri
 
 | Address | What's on it |
 |---|---|
-| `/` | Home: the scroll film, the two bar concepts, the work list (eight projects) and "Your move." |
+| `/` | Home: the scroll film, the studio pitch (what we are, the proof, who it's for: businesses, stores, real estate, agencies), the work list (eight projects) and "Your move." |
 | `/work/` | Eight featured projects (The Scent Standard, 9450 Bay Drive with its e-brochure, One Kane, Côte de Mar, Louie Dager, Double Knot, and the Thorn and Las Rosas concepts), then fourteen more live sites in a grid, each with what we did |
 | `/studio/` | An intro film (the pyramid and the cube going around it twice, from `blender/studio.py`) that shrinks into the picture at the top; a background gradient that moves as you scroll; what we make, the range, how we work, house rules |
 | `/seo/` | SEO for one payment: a second scroll film (four marble gods turn to face you), them vs. us, what it covers, answers |
+| `/analytics/` | Tracking and reports: a scroll film (a 3D bar graph with a ball rolling through the bars), what we track, three sample reports (made-up businesses and numbers, labelled), who it's for (businesses and agencies), answers |
+| `/marketing/` | More than websites: a hero where the Sexy Fish × Dom Pérignon film plays under a circle, a square and a triangle cut out of black (they grow into the full film as you scroll), what we do, the funnel (a ball rolling down four steps), the campaigns (Sexy Fish, Invicta), the emails, a design mosaic, working with teams and agencies, audits, answers |
 | `/contact/` | The project form and the email address |
 | `/404.html` | "Wrong door." for any missing address |
 
@@ -31,23 +33,26 @@ No build step and no dependencies. Plain HTML, CSS and JavaScript.
 
 ```
 index.html            home
-work/ studio/ seo/ contact/   one folder per page
+work/ studio/ seo/ analytics/ marketing/ contact/   one folder per page
 404.html              uses root paths (/assets/...), so it works at any missing address
 assets/css/site.css   every style, one file
-assets/js/film.js     the scroll film (home and SEO; timings in each page); on phones the home film scrubs from single frames on a canvas (the hold's frames are drawn while the intro plays, so it hands over with no gap)
+assets/js/film.js     the scroll film (home, SEO and Analytics; timings in each page); on phones the home film scrubs from single frames on a canvas (the hold's frames are drawn while the intro plays, so it hands over with no gap)
 assets/js/ring.js     the home ring of letters, drawn live over the film from just before the hold on, over the film's own letters at first (slow spin, faster and blurred as you scroll)
 assets/js/studio.js   the Studio page's intro film and its moving gradient
-assets/js/stars.js    little stars in the black around the sections marked data-stars (home: "Two bars, two sites" and the work list; SEO: "Them vs. us")
-assets/js/site.js     header, menu, work list, concept clips (loaded ahead, "Loading video" until they play), footer year
+assets/js/stars.js    little stars in the black around the sections marked data-stars (home: the studio pitch and the work list; SEO: "Them vs. us"; Analytics: "Everything that ends in money.")
+assets/js/site.js     header, menu (on phones a Menu button that opens it full screen), work list, concept clips (loaded ahead, "Loading video" until they play), footer year
+assets/js/marketing.js the Marketing page: the geometric hero over the film, the funnel's ball, the film in the phone, the emails reading down
 assets/js/contact.js  the contact form
 assets/film/d|m/      the home film in three chapters: d is 16:9 (desktop), m is 9:16 (phones)
 assets/film/seo/d|m/  the SEO page film in two chapters
+assets/film/analytics/d|m/  the Analytics page film in two chapters (blender/analytics.py)
 assets/film/seq/m/    phones: the home film's scrubbed parts as single frames (a/0144-0292, b, c; WebP 720x1280), blended two at a time
 assets/film/ring/     the ring's letter sprites (d|m.webp) and where they go (d|m.json), from blender/anim.py --ring-out
 assets/film/studio/   the Studio intro, d|m, 720 and 1080
-assets/stills/        one still per moment, shown first and used when motion is off (seo/ for the SEO page)
-assets/clips/         the two bar concepts as short loops (opening animation, then the page scrolling), computer and phone (phone at crf 32)
-assets/img/           screenshots of the work, clip posters, share image, icons
+assets/film/marketing/  the Sexy Fish × Dom Pérignon film (15 s cut): sf-m 9:16 720p, sf-d the middle band 16:9 1600x900, first-frame posters (../site-tools/make_marketing.py)
+assets/stills/        one still per moment, shown first and used when motion is off (seo/ and analytics/ for those pages)
+assets/clips/         the two bar concepts as short loops (opening animation, then the page scrolling), computer and phone (phone at crf 32); on /work/
+assets/img/           screenshots of the work, clip posters, share image, icons; reports/ the sample reports (from ../site-tools/sample_reports.py); design/ the Marketing page's design pieces and emails (from ../site-tools/make_marketing.py)
 assets/fonts/         Archivo and Space Mono, self-hosted (OFL)
 ```
 

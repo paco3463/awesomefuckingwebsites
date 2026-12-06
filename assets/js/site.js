@@ -15,6 +15,27 @@
     addEventListener("scroll", set, { passive: true }); addEventListener("resize", set); set();
   }
 
+  // phones: the five links don't fit beside the logo, so a Menu button opens them over the page (the CSS decides when)
+  const nav = hd && hd.querySelector("nav");
+  if (nav) {
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "mbtn mono"; btn.innerHTML = "<i></i><span>Menu</span>";
+    nav.id = nav.id || "site-menu";
+    btn.setAttribute("aria-controls", nav.id); btn.setAttribute("aria-expanded", "false");
+    hd.appendChild(btn); hd.classList.add("mb");
+    const label = btn.lastChild;
+    const open = (on) => {
+      hd.classList.toggle("open", on); document.documentElement.classList.toggle("menu-open", on);
+      btn.setAttribute("aria-expanded", String(on)); label.textContent = on ? "Close" : "Menu";
+      [...document.body.children].forEach((el) => { if (el !== hd && el.tagName !== "SCRIPT") el.inert = on; });   // the page behind waits
+      if (on) { const a = nav.querySelector("a"); if (a) a.focus({ preventScroll: true }); }
+    };
+    btn.addEventListener("click", () => open(!hd.classList.contains("open")));
+    nav.addEventListener("click", (e) => { if (e.target.closest("a")) open(false); });
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && hd.classList.contains("open")) { open(false); btn.focus(); } });
+    matchMedia("(min-width:641px)").addEventListener("change", (m) => { if (m.matches && hd.classList.contains("open")) open(false); });
+  }
+
   // mark the current page in the menu
   const here = location.pathname.replace(/index\.html$/, "");
   document.querySelectorAll(".menu a, .ft-nav a").forEach((a) => {
