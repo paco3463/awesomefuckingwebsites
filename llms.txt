@@ -1,0 +1,9 @@
+# awesomefuckingwebsites
+
+> A studio for custom websites with real 3D and motion. Scenes are made in Blender, pages are coded by hand, and every site is built to open fast on a phone. We work across real estate, fitness and wellness, and food and drink.
+
+## Pages
+- [Home](https://awesomefuckingwebsites.com/): the studio in one scroll, from the opening to "Your move."
+- [Work](https://awesomefuckingwebsites.com/work/): The Scent Standard, Louie Dager, and two bar concepts still under construction, Thorn and Las Rosas.
+- [Studio](https://awesomefuckingwebsites.com/studio/): what we make, the range, how we work and our house rules.
+- [Contact](https://awesomefuckingwebsites.com/contact/): start a project.

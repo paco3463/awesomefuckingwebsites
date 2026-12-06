@@ -1,0 +1,57 @@
+# awesomefuckingwebsites
+
+The website of awesomefuckingwebsites, a studio for custom websites with real 3D and motion.
+
+The home page is one long scroll through a scene made in Blender: a ball in a ring, a house, a dumbbell and an ice cream cone, a floating set with stairs and a door, and an ending at "Your move." The film is pre-rendered, so it looks the same on every phone, and the scroll scrubs through it.
+
+## Pages
+
+| Address | What's on it |
+|---|---|
+| `/` | Home: the scroll film, the two bar concepts, the work list and "Your move." |
+| `/work/` | The Scent Standard, Louie Dager, and the Thorn and Las Rosas concepts |
+| `/studio/` | What we make, the range, how we work, house rules |
+| `/contact/` | The project form and the email address |
+| `/404.html` | "Wrong door." for any missing address |
+
+## Run it locally
+
+```bash
+python3 serve.py
+```
+
+Then open http://localhost:8850/. Any static server works if it supports HTTP range requests, which browsers need to seek through the film. `python3 -m http.server` doesn't, so `serve.py` adds them.
+
+No build step and no dependencies. Plain HTML, CSS and JavaScript.
+
+## How it's put together
+
+```
+index.html            home
+work/ studio/ contact/   one folder per page
+404.html              uses root paths (/assets/...), so it works at any missing address
+assets/css/site.css   every style, one file
+assets/js/home.js     the scroll film (home only)
+assets/js/site.js     header, menu, work list, footer year
+assets/js/contact.js  the contact form
+assets/film/d|m/      the film in three chapters: d is 16:9 (desktop), m is 9:16 (phones)
+assets/stills/        one still per moment, shown first and used when motion is off
+assets/img/           screenshots of the work, share image, icons
+assets/fonts/         Archivo and Space Mono, self-hosted (OFL)
+```
+
+**The film.** Three short MP4 chapters per format, encoded with a keyframe every 12 frames so seeking stays smooth. Phones get the 9:16 cut at 720p. Big screens get 1080p, unless the visitor has Save-Data on. The first chapter is under 1 MB.
+
+**Still first.** Every moment has a still. The page shows it right away, and the film takes over once it's loaded. Anyone whose device asks for less motion, or who has JavaScript off, gets the stills as plain full-screen panels with the same words.
+
+**Budgets.** The first screen of the home page stays under 200 KB before the film starts loading.
+
+## Before launch
+
+- **Contact form.** It opens the visitor's email app addressed to `hello@awesomefuckingwebsites.com` (in `contact/index.html`, `data-email`). To receive messages without an email app, put a form service URL that accepts a POST in `data-endpoint` on the same form.
+- **The domain.** Canonical links, social tags, `sitemap.xml`, `robots.txt` and `llms.txt` point to `https://awesomefuckingwebsites.com/`. Change them if the site goes live somewhere else.
+- **Host at the root of a domain.** Every page uses relative links, but `404.html` uses root paths.
+
+## Licence
+
+The code, design, 3D scenes, renders and copy are © 2026 awesomefuckingwebsites, all rights reserved. See [LICENSE](LICENSE). Archivo and Space Mono are under the SIL Open Font License 1.1 (`assets/fonts/OFL-*.txt`). The screenshots of client sites show work we did and belong to their owners.
