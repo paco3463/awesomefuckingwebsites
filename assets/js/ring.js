@@ -21,6 +21,10 @@
   const SPIN_UP = 0.5;         // film seconds over which it speeds up (the first part of the scroll)
   const SHUTTER = 0.03;        // seconds of turning each frame shows (the blur)
   const FILM_SHUTTER = 0.02;   // film seconds of travel each frame shows (as the film's own motion blur)
+  // the drawn ring comes on this many film frames before the hold, right over the film's own letters (the last frames
+  // before the hold still have them), at their angle: a phone can show the film's next frame before a canvas drawn
+  // for it, and the hold's frame has no letters, so a ring that came on at the hold could be missing for a frame
+  const EARLY = 2.5;
   const TAU = Math.PI * 2;
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
   const smooth = (u) => u * u * (3 - 2 * u);
@@ -126,9 +130,9 @@
     load(); hook();
     if (canvas.parentNode !== A.box) A.box.appendChild(canvas);
     const t = D && img ? filmTime() : null;
-    const show = t !== null && t >= D.live - 0.5 / D.fps && t <= D.gone && !document.hidden;
+    const show = t !== null && t >= D.live - EARLY / D.fps && t <= D.gone && !document.hidden;
     if (show) {
-      if (phi === null) { phi = D.theta; w = D.omega; }
+      if (phi === null) { phi = D.theta + D.omega * Math.min(0, t - D.live); w = D.omega; }   // before the hold: the film's angle then
       const target = D.omega + (W_FAST - D.omega) * smooth(clamp((t - D.live) / SPIN_UP, 0, 1));
       w += (target - w) * Math.min(1, dt * 5);
       phi += w * dt;

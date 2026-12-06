@@ -35,7 +35,7 @@ work/ studio/ seo/ contact/   one folder per page
 404.html              uses root paths (/assets/...), so it works at any missing address
 assets/css/site.css   every style, one file
 assets/js/film.js     the scroll film (home and SEO; timings in each page); on phones the home film scrubs from single frames on a canvas (the hold's frames are drawn while the intro plays, so it hands over with no gap)
-assets/js/ring.js     the home ring of letters, drawn live over the film from the hold on (slow spin, faster and blurred as you scroll)
+assets/js/ring.js     the home ring of letters, drawn live over the film from just before the hold on, over the film's own letters at first (slow spin, faster and blurred as you scroll)
 assets/js/studio.js   the Studio page's intro film and its moving gradient
 assets/js/stars.js    little stars in the black around the section marked data-stars (home: "Two bars, two sites"; SEO: "Them vs. us")
 assets/js/site.js     header, menu, work list, concept clips (loaded ahead, "Loading video" until they play), footer year
