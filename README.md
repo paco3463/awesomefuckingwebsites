@@ -12,7 +12,7 @@ The home page is one long scroll through a scene made in Blender: a ball in a ri
 |---|---|
 | `/` | Home: the scroll film, the studio pitch (what we are, the proof, who it's for: businesses, stores, real estate, agencies), the work list (eight projects) and "Your move." |
 | `/work/` | Eight featured projects (The Scent Standard, 9450 Bay Drive with its e-brochure, One Kane, Côte de Mar, Louie Dager, Double Knot, and the Thorn and Las Rosas concepts), then fourteen more live sites in a grid, each with what we did |
-| `/studio/` | An intro film (the pyramid, the cube going around it twice and computers and phones popping out around it, from `blender/studio.py`) that shrinks into the picture at the top, skipped with the down arrow; abstract shapes that drift as you scroll over a moving gradient; what we make, The Scent Standard's hero film on a front-facing computer, the range, how we work, house rules |
+| `/studio/` | An intro film (the pyramid, the cube going around it twice and computers and phones popping out around it, from `blender/studio.py`) that shrinks into the picture at the top, skipped with the down arrow; abstract shapes that drift as you scroll over a moving gradient; what we make, The Scent Standard's hero film on a front-facing computer, "Any industry. Custom websites." with a cube of lines unfolding into sine waves (a see-through canvas film, no box), how we work, house rules |
 | `/seo/` | SEO for one payment: a second scroll film (four marble gods turn to face you), them vs. us, what it covers, answers |
 | `/analytics/` | Tracking and reports: a scroll film (a 3D bar graph with a ball rolling through the bars), what we track, three sample reports (made-up businesses and numbers, labelled), who it's for (businesses and agencies), answers |
 | `/marketing/` | More than websites: a hero where the Sexy Fish × Dom Pérignon film plays under a circle, a square and a triangle cut out of black (they grow into the full film as you scroll), what we do, the funnel (a ball rolling down four steps), the campaigns (Sexy Fish, Invicta), the emails, a design mosaic, working with teams and agencies, audits, answers |
@@ -48,7 +48,7 @@ assets/film/seo/d|m/  the SEO page film in two chapters
 assets/film/analytics/d|m/  the Analytics page film in two chapters (blender/analytics.py)
 assets/film/seq/m/    phones: the home film's scrubbed parts as single frames (a/0144-0292, b, c; WebP 720x1280), blended two at a time
 assets/film/ring/     the ring's letter sprites (d|m.webp) and where they go (d|m.json), from blender/anim.py --ring-out
-assets/film/studio/   the Studio intro, d|m, 720 and 1080
+assets/film/studio/   the Studio intro, d|m, 720 and 1080; wave-d|m.mp4, the range film on pure black (studio.js draws it see-through)
 assets/film/marketing/  the Sexy Fish × Dom Pérignon film (15 s cut): sf-m 9:16 720p, sf-d the middle band 16:9 1600x900, first-frame posters (../site-tools/make_marketing.py)
 assets/stills/        one still per moment, shown first and used when motion is off (seo/ and analytics/ for those pages)
 assets/clips/         the two bar concepts as short loops (opening animation, then the page scrolling), computer and phone (phone at crf 32); on /work/. tss-d/tss-s.mp4 + tss-poster.webp: The Scent Standard's hero film, on the Studio page's computer
